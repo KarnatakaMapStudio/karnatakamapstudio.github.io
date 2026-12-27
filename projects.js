@@ -25,7 +25,7 @@ const factory=controls()
 let project=null,historyStack=[],cursor=-1,restoreBusy=false,lastEdit=0,saveTimer,latestWrite=0,queue=Promise.resolve()
 function capture(){
  saveCopy()
- return JSON.stringify({imdEra,level,key,mode,values,custom,demo,selection,theme,ground,artName,overrides,focusTitle,baseTitle,notes,lang,titles,copyByLang,extras,latinFonts,settings:controls(),marks:[...marks],local:localData[key]})
+ return JSON.stringify({indiaScope:level==='India'||isIndiaDetail(level)?indiaScope:undefined,imdEra,level,key,mode,values,custom,demo,selection,theme,ground,artName,overrides,focusTitle,baseTitle,notes,lang,titles,copyByLang,extras,latinFonts,settings:controls(),marks:[...marks],local:localData[key]})
 }
 function historyButtons(){undoEdit.disabled=cursor<1;redoEdit.disabled=cursor<0||cursor===historyStack.length-1}
 function attachProject(item){
@@ -95,7 +95,7 @@ async function reopen(item){
  restoreBusy=true
  try{
  putControls(s.settings);setTaluks();taluk.value=s.settings.taluk
- await openMap(s.level,s.settings.eduFilter,s.settings.periodMap)
+ await openMap(s.level,s.settings.eduFilter,s.settings.periodMap,s.indiaScope)
  if(key!==s.key)throw Error()
  applyState(s);attachProject(item)
  }catch(e){console.error(e);home();alert(tr('Unable to reopen this map.','ನಕ್ಷೆಯನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'))}
@@ -106,7 +106,7 @@ async function showProjects(){
  const items=await db('getAll');shelf.replaceChildren()
  for(let item of items.sort((a,b)=>b.time-a.time)){
  const row=document.createElement('div');row.className='savedRow'
- row.innerHTML='<button class="launch"><img alt="" src="'+(['D1981','D1991','D2001','D2011'].includes(item.level)?'District':item.level)+'.svg"><span><b>'+esc(item.name)+'</b><small>'+new Date(item.time).toLocaleString()+'</small></span></button><button>'+tr('Rename','ಹೆಸರು ಬದಲಿಸಿ')+'</button><button>'+tr('Delete','ಅಳಿಸಿ')+'</button>'
+ row.innerHTML='<button class="launch"><img alt="" src="'+(isIndiaDetail(item.level)?'India':['D1981','D1991','D2001','D2011'].includes(item.level)?'District':item.level)+'.svg"><span><b>'+esc(item.name)+'</b><small>'+new Date(item.time).toLocaleString()+'</small></span></button><button>'+tr('Rename','ಹೆಸರು ಬದಲಿಸಿ')+'</button><button>'+tr('Delete','ಅಳಿಸಿ')+'</button>'
  let [open,rename,del]=row.children
  open.onclick=()=>reopen(item)
  rename.onclick=()=>askName(item.name,n=>db('put',{...item,name:n}).then(showProjects).catch(problem))
