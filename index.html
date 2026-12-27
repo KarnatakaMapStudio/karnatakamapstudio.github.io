@@ -250,6 +250,7 @@ html[lang=kn] body,html[lang=kn] button,html[lang=kn] select,html[lang=kn] input
 </div>
 <label class=center>Show title<input class=push type=checkbox checked id=titleOn></label>
 <label class=center>Show subtitle<input class=push type=checkbox checked id=subOn></label>
+<label class=center>Show source<input class=push type=checkbox checked id=sourceOn></label>
 <label class=center>Title size<input type=range min=24 max=58 value=48 id=titleSize class=push></label>
 <label class=center>Subtitle size<input type=range min=12 max=24 value=20 id=subSize class=push></label>
 <label class=center>Heading color<input type=color id=titleInk value="#283650"><input id=titleAuto checked type=checkbox class=push>Auto</label>
@@ -835,6 +836,7 @@ hints.splice(8,0,'28 ರಾಜ್ಯಗಳು ಮತ್ತು 7 ಕೇಂದ್�
 hints.splice(1,0,'2026ರ ಮುಂಗಾರು · 123 ವರ್ಷಗಳ ದಾಖಲೆ')
 Array.from(levels.options).forEach((o,i)=>{uiKn[o.text]=mapKn[o.value];uiKn[models[o.value][1]]=hints[i]})
 uiKn[models.India[1]]='ರಾಜ್ಯಗಳು · ಜಿಲ್ಲೆಗಳು · ತಾಲೂಕುಗಳು · ಗ್ರಾಮಗಳು'
+uiKn['Show source']='ಮೂಲವನ್ನು ತೋರಿಸಿ'
 const staticLabels=[]
 for(let parent of [mast,gallery,editor]){
  let iter=document.createTreeWalker(parent,NodeFilter.SHOW_TEXT),node
@@ -1108,15 +1110,17 @@ svg+=glassBox(x-20,y-47,330,extra?119:105)+txt(x,y-16,unit.value||(kn()?knLegend
 colors.forEach((c,i)=>svg+='<rect x="'+(x+i*292/colors.length)+'" y="'+y+'" width="'+(292/colors.length-2)+'" height="16" rx="4" fill="'+c+'"/>')
 svg+=txt(x,y+42,formatResult(lo),18,fg,650,'start',140)+(hi!=lo?txt(x+290,y+42,formatResult(hi),18,fg,650,'end',140):'')
 if(extra)svg+=txt(x,y+61,extra,13,fg,500,'start',290);if(compact)svg+='</g>'}
-if(real())svg+=txt(W/2,H-27,kn()?knSource():credit(),13,fg,600,'middle',W-52)
-if(education(level)||level=='PUC')svg+=txt(W/2,H-10,(kn()?'ಅಂದಾಜು ಶೈಕ್ಷಣಿಕ ಗಡಿಗಳು':'Estimated education '+(level=='EduBlock'?'blocks':'districts'))+' · UDISE+ via D. C. Nelson · LGD / BharatMaps · ODbL 1.0 · opendatacommons.org/licenses/odbl/1-0/',13,fg,600,'middle',W-52)
-if(adminMaps[key])svg+=txt(W/2,H-9,(key=='Taluk'?'LGD / BharatMaps · ': 'K-GIS / Samashti · ')+(kn()?({Taluk:'ತಾಲೂಕುಗಳು · ಅಂದಾಜು ಗಡಿಗಳು',TalukOld:'2018ಕ್ಕೂ ಹಿಂದಿನ ಅಂದಾಜು ತಾಲೂಕು ಗಡಿಗಳು',Hobli:'2020ರ ಹೋಬಳಿ ಗಡಿಗಳು',HobliOld:'2018ಕ್ಕೂ ಹಿಂದಿನ ಅಂದಾಜು ಹೋಬಳಿ ಗಡಿಗಳು'})[key]:adminMaps[key][1]),14,fg,600,'middle',W-45)
-if(level==='IMD'&&imdEra===30)svg+=txt(W/2,H-9,'DataMeet · 2011 · CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
-if(level.startsWith('D1'))svg+=txt(W/2,H-9,tr('Approximate reconstruction','ಅಂದಾಜು ಗಡಿಗಳು')+' · '+level.slice(1)+' · DataMeet 2001 + LGD / BharatMaps · CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
-if(isIndiaDetail(level))svg+=txt(W/2,H-9,indiaOffice()+(level==='IndiaV'?tr(' · Partial village coverage',' · ಭಾಗಶಃ ಗ್ರಾಮ ವ್ಯಾಪ್ತಿ'):tr(' · November 2026',' · ನವೆಂಬರ್ 2026')),13,fg,550,'middle',W-45)
-if(level==='India2011')svg+=txt(W/2,H-9,tr('Reconstructed 2011 boundaries · Survey of India','2011ರ ಅಂದಾಜು ಗಡಿಗಳು · ಭಾರತೀಯ ಸರ್ವೇಕ್ಷಣ ಇಲಾಖೆ'),13,fg,550,'middle',W-45)
-if(level.startsWith('D2'))svg+=txt(W/2,H-9,(kn()?'ಭಾರತದ ಜಿಲ್ಲೆಗಳು · DataMeet · ':'Districts of India · DataMeet · ')+level.slice(1)+(kn()?' · ಕರ್ನಾಟಕ · ':' · Karnataka extract · ')+'CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
-if(level=='Census')svg+=txt(W/2,H-9,'SHRUG · Asher, Lunt, Matsuura & Novosad (2021) · '+tr('Simplified','ಸರಳೀಕೃತ')+' · CC BY-NC-SA 4.0 · creativecommons.org/licenses/by-nc-sa/4.0/',13,fg,550,'middle',W-42)
+let sourceFooter=''
+if(real())sourceFooter+=txt(W/2,H-27,kn()?knSource():credit(),13,fg,600,'middle',W-52)
+if(education(level)||level=='PUC')sourceFooter+=txt(W/2,H-10,(kn()?'ಅಂದಾಜು ಶೈಕ್ಷಣಿಕ ಗಡಿಗಳು':'Estimated education '+(level=='EduBlock'?'blocks':'districts'))+' · UDISE+ via D. C. Nelson · LGD / BharatMaps · ODbL 1.0 · opendatacommons.org/licenses/odbl/1-0/',13,fg,600,'middle',W-52)
+if(adminMaps[key])sourceFooter+=txt(W/2,H-9,(key=='Taluk'?'LGD / BharatMaps · ': 'K-GIS / Samashti · ')+(kn()?({Taluk:'ತಾಲೂಕುಗಳು · ಅಂದಾಜು ಗಡಿಗಳು',TalukOld:'2018ಕ್ಕೂ ಹಿಂದಿನ ಅಂದಾಜು ತಾಲೂಕು ಗಡಿಗಳು',Hobli:'2020ರ ಹೋಬಳಿ ಗಡಿಗಳು',HobliOld:'2018ಕ್ಕೂ ಹಿಂದಿನ ಅಂದಾಜು ಹೋಬಳಿ ಗಡಿಗಳು'})[key]:adminMaps[key][1]),14,fg,600,'middle',W-45)
+if(level==='IMD'&&imdEra===30)sourceFooter+=txt(W/2,H-9,'DataMeet · 2011 · CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
+if(level.startsWith('D1'))sourceFooter+=txt(W/2,H-9,tr('Approximate reconstruction','ಅಂದಾಜು ಗಡಿಗಳು')+' · '+level.slice(1)+' · DataMeet 2001 + LGD / BharatMaps · CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
+if(isIndiaDetail(level))sourceFooter+=txt(W/2,H-9,indiaOffice()+(level==='IndiaV'?tr(' · Partial village coverage',' · ಭಾಗಶಃ ಗ್ರಾಮ ವ್ಯಾಪ್ತಿ'):tr(' · November 2026',' · ನವೆಂಬರ್ 2026')),13,fg,550,'middle',W-45)
+if(level==='India2011')sourceFooter+=txt(W/2,H-9,tr('Reconstructed 2011 boundaries · Survey of India','2011ರ ಅಂದಾಜು ಗಡಿಗಳು · ಭಾರತೀಯ ಸರ್ವೇಕ್ಷಣ ಇಲಾಖೆ'),13,fg,550,'middle',W-45)
+if(level.startsWith('D2'))sourceFooter+=txt(W/2,H-9,(kn()?'ಭಾರತದ ಜಿಲ್ಲೆಗಳು · DataMeet · ':'Districts of India · DataMeet · ')+level.slice(1)+(kn()?' · ಕರ್ನಾಟಕ · ':' · Karnataka extract · ')+'CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
+if(level=='Census')sourceFooter+=txt(W/2,H-9,'SHRUG · Asher, Lunt, Matsuura & Novosad (2021) · '+tr('Simplified','ಸರಳೀಕೃತ')+' · CC BY-NC-SA 4.0 · creativecommons.org/licenses/by-nc-sa/4.0/',13,fg,550,'middle',W-42)
+if(sourceFooter)svg+=sourceOn.checked?sourceFooter:'<desc>'+sourceFooter.replace(/<[^>]*>/g,' ').trim()+'</desc>'
 paper.innerHTML=svg+renderNotes()+'</svg>';changed()}
 function scale(z){zoom=Math.max(.5,Math.min(8,z));pct.textContent=Math.round(zoom*100)+'%';let mobile=innerWidth<=800,s=Math.min((view.clientWidth-(mobile?22:50))/W,(view.clientHeight-(mobile?18:42))/H)*zoom;paper.style.width=W*s+'px';paper.style.height=H*s+'px'}
 new ResizeObserver(()=>scale(zoom)).observe(view);minus.onclick=()=>scale(zoom/1.25);plus.onclick=()=>scale(zoom*1.25);fit.onclick=()=>scale(1)
