@@ -1,3 +1,7 @@
+function categoryHeading(cats){
+ const heading=cats.title?.trim()||''
+ return !cats.customTitle&&['Categories','ವರ್ಗಗಳು','Category colours','ವರ್ಗದ ಬಣ್ಣಗಳು'].includes(heading)?'':heading
+}
 const valueScale=(()=>{
  const box=$('scaleBox'),field=$('scaleState')
  const rain=[100,500,1000,2000,3000,4000],rainColors=['#ffe332','#a3df75','#13834c','#77d6ff','#2166dd','#833bbc','#ef3434']
@@ -60,7 +64,7 @@ const valueScale=(()=>{
  }
  let previous='',lastReverse,activeStrip
  function previews(n){
-  const manual=s.method==='ranges',smooth=['rank','smooth'].includes(s.method)
+  const manual=s.method==='ranges',smooth=['rank','smooth','log','diverge'].includes(s.method)
   const current=manual?s.rangePalette:s.palette,selected=current==='theme'?theme:current
   function paint(strip,k){
    strip.replaceChildren()
@@ -113,13 +117,14 @@ const valueScale=(()=>{
  function panel(){
   language=kn();last=field.value
   const custom=s.method==='ranges',classic=s.method==='classic'
-  let h='<b>'+tr('Value colours','ಮೌಲ್ಯದ ಬಣ್ಣಗಳು')+'</b>'+pick('method',{classic:tr('Original • default','ಮೂಲ ಶೈಲಿ'),smooth:tr('Continuous gradient','ನಿರಂತರ ಬಣ್ಣ ಬದಲಾವಣೆ'),rank:tr('Balanced gradient • rank','ಶ್ರೇಣಿ ಆಧಾರಿತ ಬಣ್ಣ'),steps:tr('Equal intervals','ಸಮಾನ ಅಂತರಗಳು'),quant:tr('Quantiles • balanced groups','ಸಮಾನ ಸಂಖ್ಯೆಯ ಗುಂಪುಗಳು'),ranges:tr('Custom ranges','ಸ್ವಂತ ವ್ಯಾಪ್ತಿಗಳು')})
+  let h='<b>'+tr('Value colours','ಮೌಲ್ಯದ ಬಣ್ಣಗಳು')+'</b>'+pick('method',{classic:tr('Original • default','ಮೂಲ ಶೈಲಿ'),smooth:tr('Continuous gradient','ನಿರಂತರ ಬಣ್ಣ ಬದಲಾವಣೆ'),rank:tr('Balanced gradient • rank','ಶ್ರೇಣಿ ಆಧಾರಿತ ಬಣ್ಣ'),steps:tr('Equal intervals','ಸಮಾನ ಅಂತರಗಳು'),jenks:tr('Natural breaks','ಸ್ವಾಭಾವಿಕ ಗುಂಪುಗಳು'),log:tr('Logarithmic gradient','ಲಾಗರಿಥಮ್ ಬಣ್ಣ'),diverge:tr('Two sides of a midpoint','ಮಧ್ಯಬಿಂದುವಿನ ಎರಡೂ ಕಡೆ'),quant:tr('Quantiles • balanced groups','ಸಮಾನ ಸಂಖ್ಯೆಯ ಗುಂಪುಗಳು'),ranges:tr('Custom ranges','ಸ್ವಂತ ವ್ಯಾಪ್ತಿಗಳು')})
   h+='<div class="scaleActions">'+btn('example',tr('Rounded gradient','ದುಂಡಾದ ಬಣ್ಣಪಟ್ಟಿ'))+btn('rain',tr('Rainfall ranges','ಮಳೆ ವ್ಯಾಪ್ತಿಗಳು'))+'</div>'
   if(!classic){
    if(!custom){
-    if(['steps','quant'].includes(s.method))h+='<label>'+tr('Number of groups','ಗುಂಪುಗಳ ಸಂಖ್ಯೆ')+pick('count',Object.fromEntries(Array.from({length:10},(_,i)=>[i+3,i+3])))+'</label>'
+    if(['steps','quant','jenks'].includes(s.method))h+='<label>'+tr('Number of groups','ಗುಂಪುಗಳ ಸಂಖ್ಯೆ')+pick('count',Object.fromEntries(Array.from({length:10},(_,i)=>[i+3,i+3])))+'</label>'
     else h+='<label>'+tr('Legend labels','ಬಣ್ಣಪಟ್ಟಿಯ ಅಂಕಿಗಳು')+pick('ticks',{2:2,3:3,4:4,5:5})+'</label>'
-    if(['smooth','steps'].includes(s.method))h+='<div class=scaleActions>'+['floor','ceil'].map((k,i)=>'<label>'+(i?tr('Maximum','ಗರಿಷ್ಠ'):tr('Minimum','ಕನಿಷ್ಠ'))+'<input type=number step=any data-key="'+k+'" placeholder="'+tr('Auto','ಸ್ವಯಂ')+'" value="'+s[k]+'"></label>').join('')+'</div>'
+    if(s.method==='diverge')h+='<label>'+tr('Midpoint','ಮಧ್ಯಬಿಂದು')+'<input type=number step=any data-key="mid" value="'+(+s.mid||0)+'"></label>'
+    if(['smooth','steps','log','diverge'].includes(s.method))h+='<div class=scaleActions>'+['floor','ceil'].map((k,i)=>'<label>'+(i?tr('Maximum','ಗರಿಷ್ಠ'):tr('Minimum','ಕನಿಷ್ಠ'))+'<input type=number step=any data-key="'+k+'" placeholder="'+tr('Auto','ಸ್ವಯಂ')+'" value="'+s[k]+'"></label>').join('')+'</div>'
     else h+='<small>'+tr('Colours follow rank. Equal values share a colour.','ಶ್ರೇಣಿಯ ಪ್ರಕಾರ ಬಣ್ಣ. ಸಮಾನ ಮೌಲ್ಯಗಳಿಗೆ ಒಂದೇ ಬಣ್ಣ.')+'</small>'
    }
    h+=toggle('split',tr('Separate zero','ಸೊನ್ನೆಗೆ ಪ್ರತ್ಯೇಕ ಬಣ್ಣ'))+'<div class=scaleActions><label>'+chip('missing',s.missing,missing())+' '+missing()+'</label>'+(s.split?'<label>'+chip('zero',s.zero,'0')+' 0</label>':'')+'</div>'
@@ -148,7 +153,7 @@ const valueScale=(()=>{
  function save(rebuild=true){field.value=last=JSON.stringify(s);if(rebuild)panel();draw()}
  box.onclick=e=>{
   let a=e.target.dataset.action;if(!a)return
-  if(a==='resetLegend'){let d=defaults();for(let k of ['design','direction','place','lw','lh','gap','radius','fs','bold','heading','head','paper','paperInk','alpha','autoInk','letter','lx','ly'])s[k]=d[k];s.edited=false}
+  if(a==='resetLegend'){delete Studio.state().labels;Finish.refresh();let d=defaults();for(let k of ['design','direction','place','lw','lh','gap','radius','fs','bold','heading','head','paper','paperInk','alpha','autoInk','letter','lx','ly'])s[k]=d[k];s.edited=false}
   if(a==='example')s={...defaults(),method:'smooth',palette:'viridis',floor:'0'}
   if(a==='rain')s={...defaults(),method:'ranges',split:true}
   if(a==='add'){let n=s.limits.at(-1);s.limits.push(n+Math.max(1,n-(s.limits.at(-2)??0)));s.colors.push('#701647')}
@@ -165,7 +170,7 @@ const valueScale=(()=>{
    save(false);return
   }
   if(k==='limits'||k==='floor'||k==='ceil'){
-   let fields=[...box.querySelectorAll('input[type=number]')],a=fields.map(f=>f.valueAsNumber)
+   let fields=[...box.querySelectorAll('input[type=number]:not([data-key=mid])')],a=fields.map(f=>f.valueAsNumber)
    let ok=k==='limits'?a.every((x,j)=>Number.isFinite(x)&&(!j||x>a[j-1])):fields.every(f=>!f.validity.badInput)&&!(a[0]>=a[1])
    box.querySelector('[role=status]').textContent=ok?'':tr('Enter increasing limits. The last valid scale is still shown.','ಮಿತಿಗಳನ್ನು ಏರಿಕೆ ಕ್ರಮದಲ್ಲಿ ನಮೂದಿಸಿ. ಹಿಂದಿನ ಬಣ್ಣಪಟ್ಟಿ ಕಾಣುತ್ತಿದೆ.')
    if(!ok)return
@@ -181,29 +186,36 @@ const valueScale=(()=>{
   if(language!==kn())panel()
   const classic=s.method==='classic';
   const p=classic?sample(palette(),6):palette()
-  if(classic&&!s.edited&&!s.reverse&&s.palette==='theme'){previews(6);return null}
-  const list=nums.filter(x=>classic||!s.split||x!==0).sort((a,b)=>a-b),rank=s.method==='rank',quant=s.method==='quant',manual=s.method==='ranges',smooth=rank||s.method==='smooth'
+  const list=nums.filter(x=>classic||!s.split||x!==0).sort((a,b)=>a-b),rank=s.method==='rank',quant=s.method==='quant',manual=s.method==='ranges',smooth=rank||['smooth','log','diverge'].includes(s.method)
   let min=list[0]??0,max=list.at(-1)??0
-  if(!classic&&!rank&&!quant&&!manual){if(s.floor!=='')min=+s.floor;if(s.ceil!=='')max=+s.ceil;if(min>max){if(s.floor==='')min=max;else max=min}}
+  if(!classic&&!rank&&!quant&&!manual&&s.method!=='jenks'){if(s.floor!=='')min=+s.floor;if(s.ceil!=='')max=+s.ceil;if(min>max){if(s.floor==='')min=max;else max=min}}
+  const mid=+s.mid||0,div=s.method==='diverge',log=s.method==='log',lg=x=>Math.sign(x)*Math.log1p(Math.abs(x)),inv=x=>Math.sign(x)*Math.expm1(Math.abs(x))
+  if(div){let span=Math.max(max-mid,mid-min);min=mid-span;max=mid+span}
   const distinct=[...new Set(list)],positions=new Map(distinct.map((x,i)=>[x,i/Math.max(1,distinct.length-1)]))
-  const count=classic?6:s.count;let cuts=manual?s.limits:quant?[...new Set(Array.from({length:count-1},(_,i)=>list[Math.ceil(list.length*(i+1)/count)-1]).filter(x=>x<max))]:max===min?[]:Array.from({length:count-1},(_,i)=>min+(max-min)*(i+1)/count)
+  const count=classic?6:s.count;let cuts=s.method==='jenks'?Studio.breaks(list,count):manual?s.limits:quant?[...new Set(Array.from({length:count-1},(_,i)=>list[Math.ceil(list.length*(i+1)/count)-1]).filter(x=>x<max))]:max===min?[]:Array.from({length:count-1},(_,i)=>min+(max-min)*(i+1)/count)
   previews(classic?6:smooth?0:!list.length&&!manual?count:cuts.length+1)
   let fills=manual?rangeFills():sample(p,cuts.length+1)
-  const fraction=x=>max===min?.5:rank?positions.get(x)??0:(x-min)/(max-min)
-  const fillFor=x=>classic?color(x,p):x==null?s.missing:s.split&&x===0?s.zero:smooth?blend(p,fraction(x)):fills[cuts.filter(b=>x>b).length]
+  const fraction=x=>max===min?.5:log?(lg(x)-lg(min))/(lg(max)-lg(min)):rank?positions.get(x)??0:(x-min)/(max-min)
+  const baseFill=x=>classic?color(x,p):x==null?s.missing:s.split&&x===0?s.zero:smooth?blend(p,fraction(x)):fills[cuts.filter(b=>x>b).length]
+  const fillFor=x=>Finish.special(x,baseFill(x))
+  const split=Finish.get('zeroOn')||!classic&&s.split
+  function bucket(x){return x==null?'missing':split&&x===0?'zero':smooth?'ramp':'b'+(classic?(hi===lo?0:Math.min(5,Math.max(0,Math.floor(6*(x-lo)/(hi-lo))))):cuts.filter(b=>x>b).length)}
   const rows=[]
   if(!smooth&&(manual||list.length))fills.forEach((c,i)=>rows.push([c,(manual&&s.labels[i])||(cuts.length?(i===0?(s.split&&cuts[0]>0&&list[0]>=0?'0 < x ≤ ':'≤ ')+num(cuts[0]):i===cuts.length?'> '+num(cuts[i-1]):num(cuts[i-1])+' < x ≤ '+num(cuts[i])):num(min))]))
   let exceptions=[]
-  if(!classic&&s.split)exceptions.push([s.zero,'0'])
-  if(total>nums.length||manual)exceptions.push([classic?"#e6eaf1":s.missing,missing()])
+  if(split)exceptions.push([fillFor(0),'0','zero'])
+  if(total>nums.length||manual)exceptions.push([fillFor(null),missing(),'missing'])
+  let names=smooth?Array.from({length:5},(_,i)=>tr('Tick ','ಅಂಕಿ ')+(i+1)):rows.map(a=>a[1])
+  if(classic)names=names.map((n,i)=>max===min?num(min):i===0?'< '+num(cuts[0]):i===cuts.length?'≥ '+num(cuts[i-1]):num(cuts[i-1])+' ≤ x < '+num(cuts[i]))
   function render(fg,title){
+   const cats=Studio.state().cats?.enabled?Studio.state().cats:null
    const style=s.design==='auto'?(smooth?(s.round?'pill':'gradient'):manual||quant?'list':'soft'):s.design
-   const vertical=s.direction==='v'||s.direction==='auto'&&style==='list'
-   const bar=style==='pill'||style==='gradient',circle=style==='dots'
+   const vertical=s.direction==='v'||s.direction==='auto'&&(cats||style==='list')
+   const bar=!cats&&(style==='pill'||style==='gradient')&&(smooth||!Finish.patterned()),circle=style==='dots'
    const gap=s.gap,b=s.lh,w=s.lw,f=s.fs,weight=s.bold?700:500,line=Math.ceil(f*1.28)
    const inkColor=s.autoInk?(s.paper&&s.alpha>55?ink(s.paperInk):fg):s.letter
-   const place=s.place==='auto'?(vertical?'beside':manual?'below':smooth?'ticks':'ends'):s.place
-   const at=t=>rank?distinct[Math.round(t*(distinct.length-1))]:min+(max-min)*t
+   const place=cats?'beside':s.place==='auto'?(vertical?'beside':manual?'below':smooth?'ticks':'ends'):s.place
+   const at=t=>log?inv(lg(min)+(lg(max)-lg(min))*t):rank?distinct[Math.round(t*(distinct.length-1))]:min+(max-min)*t
    const ticks=place==='ends'?2:place==='mid'?3:place==='ticks'?s.ticks:6
    const points=!list.length?0:max===min?1:rank?Math.min(ticks,distinct.length):ticks
    const valuesAt=Array.from({length:points},(_,i)=>at(points===1?.5:i/(points-1)))
@@ -212,22 +224,36 @@ const valueScale=(()=>{
    if(classic)items=items.map((a,i)=>[max===min?color(min,p):p[i],max===min?num(min):i===0?'< '+num(cuts[0]):i===cuts.length?'≥ '+num(cuts[i-1]):num(cuts[i-1])+' ≤ x < '+num(cuts[i])])
    if(!list.length&&!manual)items=[]
    if(!smooth&&['ends','mid'].includes(place)&&items.length>1&&list.length)items.forEach((a,i)=>a[1]=i===0?num(min):i===items.length-1?num(max):place==='mid'&&i===Math.floor(items.length/2)?num((min+max)/2):'')
+   if(cats){
+    items=cats.groups.map((g,i)=>[g.color,g.name,'group'+i])
+    if(shown().some(a=>cats.assigned[a.c]==null))items.push(['#dae2e9',tr('Unassigned','ವರ್ಗವಿಲ್ಲ'),'missing'])
+   }else items.forEach((it,i)=>{it[1]=Finish.label(s.method,i,it[1]);it[2]=smooth?'ramp':'b'+i})
    let out='',y=0
-   const label=(x,yy,t,width,anchor='start',c=inkColor,size=f)=>t?txt(x,yy,t,size,c,weight,anchor,Math.max(1,width)):''
-   const rect=(x,yy,width,h,c,r=0)=>'<rect x="'+x+'" y="'+yy+'" width="'+width+'" height="'+h+'" rx="'+Math.min(r,h/2,width/2)+'" fill="'+c+'" stroke="'+inkColor+'" stroke-opacity=".14" stroke-width=".6"/>'
-   if(s.heading){out+=label(0,f,s.head.trim()||title+(rank?tr(' · rank',' · ಶ್ರೇಣಿ'):''),w,'start',inkColor,f+1);y+=line+gap}
+   const legendFace=Finish.get('legendFont')||outerFont.value
+   const label=(x,yy,t,width,anchor='start',c=inkColor,size=f)=>t?txt(x,yy,t,size,c,weight,anchor,Math.max(1,width),legendFace):''
+   const uniformSize=(data,width,cap)=>{ctx.font=weight+' '+cap+'px '+legendFace+',Anek';let max=Math.max(1,...data.map(v=>ctx.measureText(v[1]).width));return Math.min(cap,cap*Math.max(1,width)/max)}
+   const slots=items.filter(v=>v[1]).length||1
+   const rectangle=(x,yy,width,h,c,r=0,id)=>'<rect x="'+x+'" y="'+yy+'" width="'+width+'" height="'+h+'" rx="'+Math.min(r,h/2,width/2)+'" fill="'+(id?Finish.swatch(c,id):c)+'" stroke="'+inkColor+'" stroke-opacity=".14" stroke-width=".6"/>'
+   const rect=(x,y,w,h,c,r,id)=>{
+    const pat=Studio.state().patterns?.all
+    if(id!=='ramp'||!pat||c!=='url(#kmsRamp)'||pat.mode==='plain'&&+pat.kind)return rectangle(x,y,w,h,c,r,id)
+    return '<g opacity="'+pat.alpha/100+'">'+rectangle(x,y,w,h,c,r)+(+pat.kind?rectangle(x,y,w,h,'transparent',r,'overlay'):'')+'</g>'
+   }
+   if(cats?categoryHeading(cats):s.heading){out+=label(0,f,cats?categoryHeading(cats):s.head.trim()||title+(rank?tr(' · rank',' · ಶ್ರೇಣಿ'):''),w,'start',inkColor,f+1);y+=line+gap}
    if(bar&&items.length){
     const inside=place==='inside',length=vertical?Math.max(120,items.length*(line+gap)):w
     const ramp=smooth?(min===max?[fillFor(min),fillFor(min)]:p):items.map(a=>a[0])
     const stops=ramp.map((c,i)=>{let stop=t=>'<stop offset="'+t+'" stop-color="'+c+'"/>';return smooth?stop(i/(ramp.length-1)):stop(i/ramp.length)+stop((i+1)/ramp.length)}).join('')
     const thick=vertical&&inside?w:b
-    out+='<defs><linearGradient id="kmsRamp" '+(vertical?'x2="0%" y2="100%"':'')+'>'+stops+'</linearGradient></defs>'+rect(0,y,vertical?thick:length,vertical?length:thick,'url(#kmsRamp)',style==='pill'?thick/2:0)
+    out+='<defs><linearGradient id="kmsRamp" '+(vertical?'x2="0%" y2="100%"':'')+'>'+stops+'</linearGradient></defs>'+rect(0,y,vertical?thick:length,vertical?length:thick,'url(#kmsRamp)',style==='pill'?thick/2:0,'ramp')
+    const available=vertical?(inside?w-12:w-thick-6):w/slots-4
+    let commonSize=uniformSize(items,available,inside?Math.min(f,b*.8):f)
     items.forEach(([c,t],i)=>{
      let ratio=smooth?fraction(valuesAt[i]):(i+.5)/items.length
      if(!smooth&&['ends','mid'].includes(place)&&items.length>1)ratio=i===0?0:i===items.length-1?1:.5
      const tc=inside&&s.autoInk?ink(c):inkColor
-     if(vertical)out+=label(inside?w/2:thick+6,y+f+ratio*(length-line),t,inside?w-12:w-thick-6,inside?'middle':'start',tc)
-     else out+=label(ratio===0?4:ratio===1?w-4:w*ratio,y+(inside?b*.5+Math.min(f,b*.8)*.34:b+f+4),t,w/items.length-2,ratio===0?'start':ratio===1?'end':'middle',tc,inside?Math.min(f,b*.8):f)
+     if(vertical)out+=label(inside?w/2:thick+6,y+f+ratio*(length-line),t,inside?w-12:w-thick-6,inside?'middle':'start',tc,commonSize)
+     else out+=label(ratio===0?4:ratio===1?w-4:w*ratio,y+(inside?b*.5+Math.min(f,b*.8)*.34:b+f+4),t,available,ratio===0?'start':ratio===1?'end':'middle',tc,commonSize)
     })
     y+=vertical?length:b+(inside?0:line+4)
    }
@@ -238,23 +264,26 @@ const valueScale=(()=>{
     const cols=vertical?1:Math.min(data.length,beside?Math.max(1,Math.floor(w/132)):Math.max(1,Math.floor(w/(manual?88:38))))
     const cell=(w-spacing*(cols-1))/cols,size=Math.min(b,cell),bw=beside||circle?size:cell
     const rh=beside?Math.max(line,size):inside?size:size+line+2
-    data.forEach(([c,t],i)=>{
+    const commonSize=uniformSize(data,beside?cell-size-8:inside?bw-4:cell-1,inside?Math.min(f,size*.8):f)
+    data.forEach(([c,t,id],i)=>{
      const x=i%cols*(cell+spacing),yy=y+Math.floor(i/cols)*(rh+spacing)
      const left=beside?x:x+(cell-bw)/2
-     out+=rect(left,yy+(beside?(rh-size)/2:0),bw,size,c,circle?size/2:style==='soft'||style==='auto'?s.radius:0)
-     if(beside)out+=label(x+size+6,yy+rh/2+f*.34,t,cell-size-8)
-     else if(inside)out+=label(x+cell/2,yy+size/2+Math.min(f,size*.8)*.34,t,bw-4,'middle',s.autoInk?ink(c):inkColor,Math.min(f,size*.8))
-     else out+=label(x+cell/2,yy+size+f+2,t,cell-1,'middle')
+     out+=rect(left,yy+(beside?(rh-size)/2:0),bw,size,c,circle?size/2:style==='soft'||style==='auto'?s.radius:0,id)
+     if(beside)out+=label(x+size+6,yy+rh/2+f*.34,t,cell-size-8,'start',inkColor,commonSize)
+     else if(inside)out+=label(x+cell/2,yy+size/2+Math.min(f,size*.8)*.34,t,bw-4,'middle',s.autoInk?ink(c):inkColor,commonSize)
+     else out+=label(x+cell/2,yy+size+f+2,t,cell-1,'middle',inkColor,commonSize)
     })
     y+=Math.ceil(data.length/cols)*(rh+spacing)-spacing
    }
    if(!bar)blocks(items,false)
-   if(exceptions.length){y+=gap;blocks(exceptions,true)}
-   if(Object.keys(custom).length){out+=label(0,y+f,tr('Custom fills excluded','ಸ್ವಂತ ಬಣ್ಣಗಳನ್ನು ಹೊರತುಪಡಿಸಿ'),w,'start',inkColor,f*.8);y+=line}
+   if(!cats&&exceptions.length){y+=gap;blocks(exceptions,true)}
+   const overrides=shown().filter(a=>Studio.state().patterns?.['r'+a.c])
+   if(overrides.length&&overrides.length<=12){y+=gap;blocks(overrides.map(a=>[a.lastFill,labelFor(a),'r'+a.c]),true)}
+   if(Object.keys(custom).length||overrides.length>12){out+=label(0,y+f,tr('Custom fills excluded','ಸ್ವಂತ ಬಣ್ಣಗಳನ್ನು ಹೊರತುಪಡಿಸಿ'),w,'start',inkColor,f*.8);y+=line}
    const z=Math.min(1,(H-116)/Math.max(1,y)),x=48+(W-96-w*z)*s.lx/100,top=36+(H-94-y*z)*s.ly/100
    return '<g transform="translate('+x+' '+top+') scale('+z+')" pointer-events="none">'+(s.paper?'<rect x="-12" y="-10" width="'+(w+24)+'" height="'+(y+22)+'" rx="12" fill="'+s.paperInk+'" fill-opacity="'+s.alpha/100+'"/>':'')+out+'</g>'
   }
-  return {color:fillFor,render}
+  return {color:fillFor,render,bucket,names,mode:s.method,split,smooth}
  }
  function useTheme(){
   const k=s.method==='ranges'?'rangePalette':'palette'
