@@ -66,6 +66,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint(
 addEventListener('pagehide',checkpoint)
 function replaceObject(obj,src){for(let k of Object.keys(obj))delete obj[k];Object.assign(obj,src)}
 function applyState(s){
+ const priorRatio=ratio.value
  restoreBusy=true
  try{
  if(!('scaleState' in s.settings))$('scaleState').value=''
@@ -76,11 +77,13 @@ function applyState(s){
  initSeries(s);values=s.values;demo=s.demo;selection=s.selection;custom=s.custom;marks=new Set(s.marks)
  if(adminMaps[level]){areaDistrict.value=s.settings.areaDistrict;areaChoices(features);areaTaluk.value=s.settings.areaTaluk;areaFocus(features,false)}
  if(level==='EduBlock'){eduFilter.value=s.settings.eduFilter;schoolOptions(features)}
- putControls({...Finish.initial,...s.settings});mode=s.mode;Studio.restore(s.studio)
+ putControls({equalLabels:false,commonSize:100,posterSub:'',posterSource:'',titleOn:true,subOn:true,sourceOn:true,northCorner:'tr',stateEdgeOn:false,stateEdgeSize:'2',stateEdgeInk:'#17375e',distEdgeOn:false,distEdgeSize:'1',distEdgeInk:'#427594',...Finish.initial,...s.settings});mode=s.mode;Studio.restore(s.studio)
  theme=record.theme=s.theme;ground=s.ground;backgrounds.Custom=[bg.value,bg.value];gradient(false)
  chooseBackground(s.artName);fontsForLang();putControls(s.settings)
  noteMenu();refreshLabels();localUI();syncControls();showSize();wmBox.oninput();
- groundsUI();layout();table();draw();historyButtons()
+ groundsUI();layout();table();draw()
+ if(ratio.value!==priorRatio){scale(1);view.scrollTo(0,0);remember('ratio',ratio.value)}
+ historyButtons()
  }finally{restoreBusy=false}
 }
 function travel(delta){checkpoint();if(historyStack[cursor+delta]){lastEdit=0;applyState(JSON.parse(historyStack[cursor+=delta]));historyStack[cursor]=capture();persist()}}

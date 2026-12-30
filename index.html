@@ -192,8 +192,8 @@ html[lang=kn] body,html[lang=kn] button,html[lang=kn] select,html[lang=kn] input
 <details class="fold" name="styleOptions" ><summary>Colour themes & gradients</summary><div class="foldBody"><div id=ramp class=soft><label class=center>Custom gradient<select id=stops class=push><option>2</option><option selected>3</option><option>5</option></select></label><div class=center>
 <input type=color id=g1 value="#08794b" aria-label="Gradient 1"><input type=color id=g2 value="#ffe46a" aria-label="Gradient 2"><input type=color id=g3 value="#dd2344" aria-label="Gradient 3"><input type=color id=g4 value="#a82a73" aria-label="Gradient 4"><input type=color id=g5 value="#572ab4" aria-label="Gradient 5"></div></div>
 <div id=paletteTools></div><div id=themes style="display:grid;gap:8px"></div><small>Click a color beside any location in Data to override its fill.</small>
-</div></details><details class="fold" name="styleOptions" ><summary>Value colours & legend</summary><div class="foldBody"><input type=hidden id=scaleState value=""><div class=soft id=scaleBox></div><label class=center>Show legend<input type=checkbox id=legend checked class=push></label><label class=center>North arrow<input class=push type=checkbox id=north checked></label>
-</div></details><details class="fold" name="styleOptions" ><summary>Boundaries & shadow</summary><div class="foldBody"><label class=center>Boundary color<input class=push type=color id=border value="#ffffff"></label><label class=center>Line width<input class=push type=range min=0 max=4 step=.25 value=1.5 id=weight></label><label class=center>Boundary opacity<input class=push type=range id=lineAlpha min=0 max=100 value=100></label>
+</div></details><details class="fold" name="styleOptions" ><summary>Value colours & legend</summary><div class="foldBody"><input type=hidden id=scaleState value=""><div class=soft id=scaleBox></div><label class=center>Show legend<input type=checkbox id=legend checked class=push></label><label class=center>North arrow<input class=push type=checkbox id=north checked></label><label class=center>North position<select id=northCorner class=push><option value=tr>Top right</option><option value=tl>Top left</option><option value=br>Bottom right</option><option value=bl>Bottom left</option></select></label>
+</div></details><details class="fold" name="styleOptions" ><summary>Boundaries & shadow</summary><div class="foldBody"><div id=parentLines><div id="stateEdgeWrap" hidden><label class=center><input id="stateEdgeOn" type=checkbox>State outline<input class=push type=color id="stateEdgeInk" value="#17375e"></label><label class=center>Line width<input class=push type=range min=0 max=12 step=.25 id="stateEdgeSize" value="2"></label></div><div id="distEdgeWrap" hidden><label class=center><input id="distEdgeOn" type=checkbox>District outline<input class=push type=color id="distEdgeInk" value="#427594"></label><label class=center>Line width<input class=push type=range min=0 max=12 step=.25 id="distEdgeSize" value="1"></label></div></div><label class=center>Boundary color<input class=push type=color id=border value="#ffffff"></label><label class=center>Line width<input class=push type=range min=0 max=12 step=.25 value=1.5 id=weight></label><label class=center>Boundary opacity<input class=push type=range id=lineAlpha min=0 max=100 value=100></label>
 <label class=center>Boundary style<select class=push id=lineType><option value=solid>Solid</option><option value=dash>Dashed</option><option value=dots>Dotted</option></select></label>
 <label class=center>Map shadow<select id=relief class=push><option value=0>Off</option><option value=4>Soft</option><option value=9>Medium</option><option value=15>Strong</option></select></label>
 <label class=center>Raised map<input class=push type=checkbox id=raised></label>
@@ -216,6 +216,8 @@ html[lang=kn] body,html[lang=kn] button,html[lang=kn] select,html[lang=kn] input
 </section>
 <section id=textPanel hidden>
 <div class=row><label class=center><input type=checkbox id=showNames checked><span id=namesLabel>District names</span></label><label class=center><input type=checkbox id=showValues checked>Values</label></div>
+<label class=center>One size for all names and values<input class=push id=equalLabels type=checkbox></label>
+<div id=commonSizes hidden><label class=center>Shared size<input type=range min=5 max=100 step=1 value=100 class=push id=commonSize><output id=actualSize></output></label><small>Limited by the smallest area so labels stay inside.</small></div>
 <details class="fold" name="textOptions" ><summary>Names, values & fonts</summary><div class="foldBody"><label class=center>Use codes for names<input class=push id=asCode type=checkbox></label>
 <small id=nameTip>To rename a place, tap its pencil in Data. Edits apply to this language on this device.</small>
 <div id=insideControls><label for=fontSelect>Typography</label><select id=fontSelect><option>Manrope</option><option>Inter</option><option value=Jakarta>Plus Jakarta Sans</option><option value=Anek>Anek Kannada</option></select>
@@ -236,7 +238,7 @@ html[lang=kn] body,html[lang=kn] button,html[lang=kn] select,html[lang=kn] input
 <label class=center>Rounded badge<input class=push type=checkbox id=badge><input type=color id=badgeFill value="#162d49"></label>
 <label class=center>Badge opacity<input class=push type=range id=badgeOpacity min=0 max=100 value=90></label>
 <label class=center>Corner radius<input class=push type=range id=rounding min=0 max=60 value=22></label></div>
-</div></details><details class="fold" name="textOptions" ><summary>Title, subtitle & source</summary><div class="foldBody"><div id=outsideControls><label for=titleInput>Map title</label><input id=titleInput maxlength=60 value=Karnataka><label for=unit>Unit or subtitle</label><input maxlength=50 id=unit placeholder="e.g. Rainfall (mm)">
+</div></details><details class="fold" name="textOptions" ><summary>Title, subtitle & source</summary><div class="foldBody"><div id=outsideControls><label for=titleInput>Map title</label><input id=titleInput maxlength=60 value=Karnataka><label for=unit>Value name (settings only)</label><input maxlength=50 id=unit placeholder="e.g. Rainfall (mm)"><label for=posterSub>Poster subtitle</label><input maxlength=80 id=posterSub><label for=posterSource>Source text (optional)</label><input maxlength=150 id=posterSource placeholder="Automatic source">
 </div>
 <label class=center>Show title<input class=push type=checkbox checked id=titleOn></label>
 <label class=center>Show subtitle<input class=push type=checkbox checked id=subOn></label>
@@ -264,7 +266,7 @@ html[lang=kn] body,html[lang=kn] button,html[lang=kn] select,html[lang=kn] input
 <div class=center><select aria-label="Census year" id=yr></select><button id=lessZoom aria-label="Zoom out">−</button><button id=resetZoom>Fit</button><button id=moreZoom aria-label="Zoom in">+</button><a class=push id=jpgLink>Download JPG</a><a id=pdfLink target=_blank rel=noopener>Source PDF ↗</a></div>
 <div id=sheet tabindex=0><img id=plate alt=""></div><small>Original scans · Reference only · Office of the Registrar General &amp; Census Commissioner, India</small></dialog>
 <div id=tip hidden></div><dialog id=modal><div class=center><b id=heading></b><button class="plain push" onclick="modal.close()" aria-label=Close data-icon=close></button></div><section id=bodyBox></section></dialog>
-<script src="imd-data.js?v=18"></script><script>
+<script src="packed-areas-v44.js"></script><script src="imd-data.js?v=18"></script><script>
 const $=id=>document.getElementById(id),icons={grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',table:'M3 4H21V20H3ZM3 10H21M10 10V20M3 15H21',paint:'M3 4H19V11H3ZM19 7H22V14H12V17M10 17H14V22H10Z',info:'M12 2A10 10 0 1 1 11.99 2M12 11V17M12 7V7.3',up:'M12 16V3M6 9L12 3L18 9M3 16V21H21V16',down:'M12 3V16M6 10L12 16L18 10M3 16V21H21V16',trash:'M3 6H21M9 6V3H15V6M5 6L7 21H17L19 6M10 10V17M14 10V17',search:'M17 17L22 22M18 10A8 8 0 1 1 17.99 10',minus:'M5 12H19',plus:'M5 12H19M12 5V19',fit:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',ratio:'M3 5H21V19H3ZM7 9H10M7 9V12M17 15H14M17 15V12',close:'M5 5L19 19M5 19L19 5'}
 document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin','<svg class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[e.dataset.icon]+'"/></svg>'))
 </script>
@@ -310,6 +312,15 @@ function changeIndia(e){
  openMap(next,'','',scope)
 }
 for(const el of [inLayer,inState,inDist,inSub])el.onchange=changeIndia
+// Cache only built-in geometry, never imported values. Share in-flight requests.
+const regionFiles=new Map(),villageFiles=new Map()
+function geometryFile(key,load,store=regionFiles){
+ if(store.has(key))return store.get(key)
+ const task=load().catch(e=>{store.delete(key);throw e})
+ store.set(key,task)
+ if(store===villageFiles&&store.size>3)store.delete(store.keys().next().value)
+ return task
+}
 async function indiaFetch(path){
  const res=await fetch(path)
  if(!res.ok)throw Error(path)
@@ -318,7 +329,7 @@ async function indiaFetch(path){
 const inflateIndia=stream=>new Response(stream.pipeThrough(new DecompressionStream('gzip')))
 async function villageRows(entry,state,id){
   const [,,count,start,length,file]=entry
-  const data=await (await indiaFetch('in-v'+file+'.dat')).blob()
+  const data=await geometryFile(file,async()=> (await indiaFetch('in-v'+file+'.dat')).blob(),villageFiles)
   if(id!==seq)return
   const raw=await inflateIndia(data.slice(start,start+length).stream()).arrayBuffer()
   const view=new DataView(raw), bytes=new Uint8Array(raw), decoder=new TextDecoder()
@@ -345,10 +356,13 @@ async function villageRows(entry,state,id){
 }
 async function indiaData(k,id){
  const scope=indiaScope
- indiaIndex??=await (await indiaFetch('in-index.json')).json()
- if(id!==seq)return
  const villages=k==='IndiaV',taluks=k==='IndiaT'
- let rows=villages?null:await inflateIndia((await indiaFetch(k==='IndiaD'?'in-d.dat':'in-t.dat')).body).json()
+ const [index,data]=await Promise.all([
+  indiaIndex||geometryFile('index',async()=> (await indiaFetch('in-index.json')).json()),
+  villages?null:geometryFile(k,async()=>inflateIndia((await indiaFetch(k==='IndiaD'?'in-d.dat':'in-t.dat')).body).json())
+ ])
+ indiaIndex=index
+ let rows=data
  if(id!==seq)return
  const states=indiaIndex.s.filter(([s])=>villages?indiaIndex.v[s]:rows.some(a=>a.s===s))
  indiaSelect(inState,villages?states:[['','All India'],...states],scope.s||(villages?'29':''))
@@ -583,6 +597,9 @@ function schoolOptions(f){
 eduFilter.onchange=()=>{schoolOptions(features);focusChange()}
 eduSwitch.onclick=()=>openMap(level=='EduDistrict'?'EduBlock':'EduDistrict',mode?shown()[0]?.b:'')
 function openMap(k,schoolArea='',era='',scope={}){
+ // Old project files can still reopen without offering a World template.
+ levels.querySelector('[data-legacy]')?.remove()
+ if(k==='World'){const opt=new Option(tr('Saved map','ಉಳಿಸಿದ ನಕ್ಷೆ'),k);opt.dataset.legacy='';opt.hidden=true;levels.add(opt)}
  indiaSetup(k,scope)
  areaDistrict.value='';adminEra.hidden=!adminMaps[k]
  if(adminMaps[k])periodMap.replaceChildren(...[k,k+'Old'].map(v=>new Option(adminMaps[v][0],v)))
@@ -616,8 +633,8 @@ async function embedded(f){
 }
 const backgrounds={Paper:['#ffffff','#ffffff'],Glacier:['#f2fdff','#c9dff9'],Aurora:['#c4f3eb','#ded9ff'],Peach:['#fff2db','#f9cdd2'],Sage:['#f5f9df','#b7e4d8'],Dusk:['#303863','#121d36'],Ink:['#1a3441','#09151c'],Lilac:['#f7f3ff','#dcd3fb'],Custom:['#ffffff','#ffffff']}
 let ground='Glacier'
-function groundsUI(){grounds.innerHTML='';for(let [n,[a,b]] of Object.entries(backgrounds)){let btn=document.createElement('button');btn.textContent=n;btn.style.background='linear-gradient(130deg,'+a+','+b+')';btn.style.color=ink(b);btn.classList.toggle('chosen',ground==n);btn.onclick=()=>{ground=n;groundsUI();draw()};grounds.append(btn)}}
-bg.oninput=()=>{ground='Custom';backgrounds.Custom=[bg.value,bg.value];groundsUI()}
+function groundsUI(){grounds.innerHTML='';for(let [n,[a,b]] of Object.entries(backgrounds)){let btn=document.createElement('button');btn.textContent=n;btn.style.background='linear-gradient(130deg,'+a+','+b+')';btn.style.color=ink(b);btn.classList.toggle('chosen',ground==n);btn.onclick=()=>{transparentMap.checked=false;ground=n;groundsUI();draw()};grounds.append(btn)}}
+bg.oninput=()=>{transparentMap.checked=false;ground='Custom';backgrounds.Custom=[bg.value,bg.value];groundsUI()}
 function backdrop(){if(transparentMap.checked)return '';
  let [a,b]=backgrounds[ground],c=ink(b)
  return '<defs><linearGradient id="wash" x2="100%" y2="100%"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="100%" height="100%" fill="'+(ground==='Custom'?Finish.gradientURL(Studio.state().gradients?.bg,bg.value):'url(#wash)')+'"/>'+Finish.background(c)
@@ -781,9 +798,10 @@ hints.splice(8,0,'28 ರಾಜ್ಯಗಳು ಮತ್ತು 7 ಕೇಂದ್�
 hints.splice(1,0,'2026ರ ಮುಂಗಾರು · 123 ವರ್ಷಗಳ ದಾಖಲೆ')
 Array.from(levels.options).forEach((o,i)=>{uiKn[o.text]=mapKn[o.value];uiKn[models[o.value][1]]=hints[i]})
 uiKn[models.India[1]]='ರಾಜ್ಯಗಳು · ಜಿಲ್ಲೆಗಳು · ತಾಲೂಕುಗಳು · ಗ್ರಾಮಗಳು'
-uiKn['Show source']='ಮೂಲವನ್ನು ತೋರಿಸಿ'
+uiKn['Show source']='ಮೂಲವನ್ನು ತೋರಿಸಿ';uiKn['Source text (optional)']='ಮೂಲದ ಪಠ್ಯ (ಐಚ್ಛಿಕ)'
 Object.assign(uiKn,{"Value colours & legend": "ಮೌಲ್ಯದ ಬಣ್ಣಗಳು ಮತ್ತು ಸೂಚಿ", "Boundaries & shadow": "ಗಡಿ ಮತ್ತು ನೆರಳು", "Highlights": "ಗುರುತುಗಳು", "Background, texture & frame": "ಹಿನ್ನೆಲೆ, ವಿನ್ಯಾಸ ಮತ್ತು ಅಂಚು", "Colour themes & gradients": "ಬಣ್ಣಗಳು ಮತ್ತು ಗ್ರೇಡಿಯಂಟ್", "Names, values & fonts": "ಹೆಸರು, ಮೌಲ್ಯ ಮತ್ತು ಅಕ್ಷರಶೈಲಿ", "Value badges & effects": "ಮೌಲ್ಯದ ಪಟ್ಟಿ ಮತ್ತು ಪರಿಣಾಮಗಳು", "Title, subtitle & source": "ಶೀರ್ಷಿಕೆ, ಉಪಶೀರ್ಷಿಕೆ ಮತ್ತು ಮೂಲ", "Extra text": "ಹೆಚ್ಚುವರಿ ಬರಹ"})
 uiKn.Watermark='ಜಲಚಿಹ್ನೆ'
+Object.assign(uiKn,{'One size for all names and values':'ಎಲ್ಲ ಹೆಸರು ಮತ್ತು ಮೌಲ್ಯಗಳಿಗೆ ಒಂದೇ ಗಾತ್ರ','Shared size':'ಒಂದೇ ಗಾತ್ರ','Limited by the smallest area so labels stay inside.':'ಎಲ್ಲ ಹೆಸರುಗಳು ಗಡಿಯೊಳಗೆ ಇರಲು ಚಿಕ್ಕ ಪ್ರದೇಶಕ್ಕೆ ತಕ್ಕಂತೆ ಗಾತ್ರ ಹೊಂದಿಸಲಾಗುತ್ತದೆ.','Poster subtitle':'ಪೋಸ್ಟರ್ ಉಪಶೀರ್ಷಿಕೆ','Value name (settings only)':'ಮೌಲ್ಯದ ಹೆಸರು (ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ)'})
 const staticLabels=[]
 for(let parent of [mast,gallery,editor]){
  let iter=document.createTreeWalker(parent,NodeFilter.SHOW_TEXT),node
@@ -795,6 +813,8 @@ for(let parent of [mast,gallery,editor]){
  }
 }
 function localUI(){
+ for(const [en,ka] of Object.entries({'North position':'ಉತ್ತರ ದಿಕ್ಕಿನ ಸ್ಥಾನ','Top right':'ಮೇಲೆ ಬಲಕ್ಕೆ','Top left':'ಮೇಲೆ ಎಡಕ್ಕೆ','Bottom right':'ಕೆಳಗೆ ಬಲಕ್ಕೆ','Bottom left':'ಕೆಳಗೆ ಎಡಕ್ಕೆ','State outline':'ರಾಜ್ಯದ ಗಡಿ','District outline':'ಜಿಲ್ಲೆಯ ಗಡಿ'}))uiKn[en]=ka
+
  if(window.updateToolLanguage)window.updateToolLanguage();
  for(let [node,en,ka] of staticLabels)node.data=tr(en,' '+ka+' ')
  document.documentElement.lang=lang
@@ -821,20 +841,22 @@ function localUI(){
 localUI()
 
 function showTab(p){for(let [panel,btn] of [[data,dt],[stylePanel,st],[textPanel,tx]]){panel.hidden=p!=panel;btn.classList.toggle('active',panel==p)}}
-for(let panel of [data,stylePanel,textPanel]){
- panel.addEventListener('toggle',e=>{
-  let d=e.target
-  if(!d.open||d.parentNode!==panel||panel.hidden)return
+for(const panel of [data,stylePanel,textPanel]){
+ panel.addEventListener('click',e=>{
+  const head=e.target.closest('summary')
+  if(!head||head.parentElement.open)return
+  const before=head.getBoundingClientRect().top
   requestAnimationFrame(()=>{
-   if(!d.open||panel.hidden)return
-   const delta=d.getBoundingClientRect().top-panel.getBoundingClientRect().top
-   if(delta<0||delta>panel.clientHeight*.32)panel.scrollBy({top:delta-9,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+   if(panel.hidden||!head.parentElement.open)return
+   const rect=panel.getBoundingClientRect()
+   const target=Math.max(rect.top,Math.min(before,rect.bottom-100))
+   panel.scrollTop+=head.getBoundingClientRect().top-target
   })
- },true)
+ })
 }
 tx.onclick=()=>showTab(textPanel);
 function showSize(){namePct.textContent=fontSize.value+'%';valuePct.textContent=numberScale.value+'%'}
-resetSize.onclick=()=>{fontSize.value=numberScale.value=100;uniform.value="Default";$('fxfit').checked=false;showSize();draw()}
+resetSize.onclick=()=>{equalLabels.checked=false;commonSize.value=100;fontSize.value=numberScale.value=100;uniform.value="Default";$('fxfit').checked=false;showSize();draw()}
 textPanel.oninput=e=>{showSize();if(e.target==titleInput&&mode)focusTitle[mode]=titleInput.value;cancelAnimationFrame(pending);pending=requestAnimationFrame(draw)}
 outerFont.onchange=async()=>{await document.fonts.load('700 18px '+outerFont.value);draw()}
 let nameSettings={},baseTitle=''
@@ -856,14 +878,17 @@ async function loadMap(schoolArea=''){
  eduInfo.hidden=!education(level);eduFilter.hidden=true;eduSwitch.disabled=true
  eduSwitch.textContent=level=='EduDistrict'?'View education blocks →':'View education districts →'
 let id=++seq;mode='';focusMap.hidden=true
-saveCopy();keepResults();resultMetric.disabled=true;if(key)cache[key]={studio:Studio.state(),imdEra,selection,theme:record.theme,values,custom,demo,title:baseTitle,sub:unit.value,notes,overrides,focusTitle,artName}
+saveCopy();keepResults();resultMetric.disabled=true;if(key)cache[key]={outline:[border.value,weight.value],studio:Studio.state(),imdEra,selection,theme:record.theme,values,custom,demo,title:baseTitle,sub:unit.value,notes,overrides,focusTitle,artName}
 Studio.restore();key='';features=[];paper.innerHTML='';list.textContent='Loading boundaries…';exportBtn.disabled=true;query.value='';pArea.hidden=level!='Panchayat';cArea.hidden=level!='Census'&&!level.startsWith('D2');cArea.querySelectorAll('small').forEach(el=>el.hidden=level!='Census');geo.hidden=level!='Village';query.parentElement.hidden=level=='State';dataTitle.textContent=models[level][4]+' data';col.textContent=models[level][4].toUpperCase();query.placeholder='Search by name or code'
 try{
 let admin=!!adminMaps[level]
 if(admin){areaDistrict.disabled=areaTaluk.disabled=true;eraHint.textContent=adminMaps[periodMap.value][2]}
 let v=level=='Village',t=taluks.find(t=>t.c==taluk.value),gp=level=='Panchayat',k=admin?periodMap.value:v?t.c:gp?'gp-'+gpDistrict.value.replaceAll(' ',''):level
 let r,f
-if(level==="CustomGeo"){k=Studio.geo.id;f=structuredClone(Studio.geo.rows)}else if(isIndiaDetail(level)){
+if(k==='India'||k==='India2011'){
+ f=await geometryFile(k,async()=> (await indiaFetch(k+'.json')).json())
+ if(id!==seq)return
+}else if(level==="CustomGeo"){k=Studio.geo.id;f=structuredClone(Studio.geo.rows)}else if(isIndiaDetail(level)){
  let result=await indiaData(level,id);if(id!==seq)return
  k=result.key;f=result.rows
 }else{
@@ -904,28 +929,53 @@ if(gp||level=='Census'){
 }
 if(v)coverage.textContent=t.count+' of '+t.total+' village boundaries available'
 await Promise.all([document.fonts.load('700 18px '+fontSelect.value),document.fonts.load('700 18px Anek','ಕನ್ನಡ')]);if(id!==seq)return
-key=k;features=f;let old=cache[k];Studio.restore(old?.studio);record.theme=theme=old?.theme||models[level][5];demo=old?old.demo:true;values=old?.values||Object.fromEntries(f.map((a,i)=>[a.c,defaults[i%31]]));custom=old?.custom||{};if(!old&&(level==='World'||level==='CustomGeo'||k.startsWith('D1')||isIndiaDetail(level))){values={};demo=false}initSeries(old)
+key=k;features=f;let old=cache[k];[border.value,weight.value]=old?.outline||[border.defaultValue,weight.defaultValue];Studio.restore(old?.studio);record.theme=theme=old?.theme||models[level][5];demo=old?old.demo:true;values=old?.values||Object.fromEntries(f.map((a,i)=>[a.c,defaults[i%31]]));custom=old?.custom||{};if(!old&&(level==='World'||level==='CustomGeo'||k.startsWith('D1')||isIndiaDetail(level))){values={};demo=false}initSeries(old)
 titleInput.value=old?.title??(level==='World'?tr('World','ವಿಶ್ವ'):level==='CustomGeo'?Studio.geo.name:isIndiaDetail(level)?indiaTitle:gp?gpDistrict.value:level=='Census'?'Karnataka · 2011':v?taluk.selectedOptions[0].text.split(' (')[0]:level=='India2011'?'India · 2011':level=='India'?'India':'Karnataka');unit.value=old?.sub??'';baseTitle=titleInput.value;loadLettering(old);if(education(level)){eduSwitch.disabled=false;if(mode)titleInput.value=focusTitle[mode]??shown()[0].b}if(admin&&mode)titleInput.value=focusTitle[mode]??areaDistrict.value;switchCopy();localUI();layout();table();draw();scale(1);exportBtn.disabled=false;if(!restoreBusy)attachProject()
 }catch(e){if(id!==seq)return;console.error(e);list.textContent='Could not load boundaries. ';let b=document.createElement('button');b.textContent='Retry';b.onclick=loadMap;list.append(b)}}
 let pageLimit=100
 function table(reset=true){if(reset)pageLimit=100;let remaining=false;const counts=new Map();for(const a of features)counts.set(a.n,(counts.get(a.n)||0)+1);list.innerHTML='';let count=0;features.forEach((a,i)=>{
-if(features.length>1000&&(!regionMatch(a)||++count>pageLimit)){if(count>pageLimit)remaining=true;return}
+if(features.length>400&&(!regionMatch(a)||++count>pageLimit)){if(count>pageLimit)remaining=true;return}
 let row=document.createElement('div');row.className='entry';row.id='r'+i;row.title='Code '+a.c;row.innerHTML='<label><input type=color aria-label="Fill for '+esc(labelFor(a))+'">'+(['Assembly','Lok'].includes(level)?a.c+' · ':'')+esc(labelFor(a))+(counts.get(a.n)>1?' ('+a.c+')':'')+'</label><input type=number step=any placeholder="—" aria-label="'+esc(labelFor(a))+' value" value="'+(values[a.c]??'')+'">';let [c,n]=row.querySelectorAll('input');c.dataset.region=a.c;c.oninput=()=>{custom[a.c]=c.value;draw()};n.onfocus=()=>{if(demo)n.select()};n.oninput=()=>{customResults();if(demo){demo=false;values={};list.querySelectorAll('input[type=number]').forEach(el=>{if(el!==n)el.value=''})}if(n.value==='')delete values[a.c];else values[a.c]=+n.value;draw()};row.insertBefore(highlight(a),n);row.insertBefore(pencil(a),n);if(a.lastFill)c.value=a.lastFill;list.append(row)})
  if(remaining){const more=document.createElement('button');more.textContent=tr('Show more','ಇನ್ನಷ್ಟು ತೋರಿಸಿ');more.onclick=()=>{let y=list.scrollTop;pageLimit+=100;table(false);list.scrollTop=y};list.append(more)}
- if(features.length<=1000)query.oninput()
+ if(features.length<=400)query.oninput()
 }
 function regionMatch(a){return matches(a)&&(labelFor(a)+' '+a.n+' '+a.c+' '+(a.t||'')+' '+(a.b||'')+(/bainduru|bynduru/i.test(a.n)?' bainduru bynduru':'')).toLowerCase().includes(query.value.trim().toLowerCase())}
-query.oninput=()=>features.length>1000?table():features.forEach((a,i)=>$('r'+i).hidden=!regionMatch(a))
+query.oninput=()=>features.length>400?table():features.forEach((a,i)=>$('r'+i).hidden=!regionMatch(a))
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
 function bounds(pts){let x=Infinity,y=x,X=-x,Y=X;for(let [i,j] of pts){x=Math.min(x,i);X=Math.max(X,i);y=Math.min(y,j);Y=Math.max(Y,j)}return [x,y,X-x,Y-y]}
+const rawExtents=new WeakMap(),projected=new WeakMap()
 function layout(){
 let [rw,rh]=ratio.value.split(':').map(Number);W=1000*Math.max(1,rw/rh);H=1000*Math.max(1,rh/rw)
 if(!features.length)return
-let active=shown(),points=active.flatMap(a=>a.r.flat()),[x,y,w,h]=bounds(points),side=W/H>1.15,ka=!Studio.subset()&&!mode&&!isIndiaDetail(level)&&!['Panchayat','Village','India','India2011'].includes(level),top=side?65:ka&&H==W?60:level.startsWith('India')&&!mode&&H==W?160:160,bottom=side?60:ka&&H==W?60:level.startsWith('India')&&!mode&&H==W?62:150
+let active=shown(),x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity
+for(const a of active){
+ let ext=rawExtents.get(a.r)
+ if(!ext){ext=bounds(a.r.flat());rawExtents.set(a.r,ext)}
+ x=Math.min(x,ext[0]);y=Math.min(y,ext[1]);X=Math.max(X,ext[0]+ext[2]);Y=Math.max(Y,ext[1]+ext[3])
+}
+let w=X-x,h=Y-y,side=W/H>1.15,ka=!Studio.subset()&&!mode&&!isIndiaDetail(level)&&!['Panchayat','Village','India','India2011'].includes(level),top=side?65:ka&&H==W?60:level.startsWith('India')&&!mode&&H==W?160:160,bottom=side?60:ka&&H==W?60:level.startsWith('India')&&!mode&&H==W?62:150
 let fx=level.startsWith('India')?.924:.966
 if(level==='World'&&side&&w/h>1.55){side=false;top=150;bottom=120}
 let s=Math.min((W-(side?515:92))/(w*fx),(H-top-bottom)/h),ox=(W+(side?350:0)-w*s*fx)/2,oy=top+(H-top-bottom-h*s)/2
-Studio.project({x,y,w,h,s,fx,ox,oy});for(let a of active){let rings=a.r.map(r=>r.map(([u,v])=>[+(ox+(u-x)*s*fx).toFixed(3),+(oy+(y+h-v)*s).toFixed(3)]));a.path=rings.map(r=>'M'+r.join('L')+'Z').join('');a.box=bounds(rings.flat());a.rect=active.length>1500&&Math.min(a.box[2],a.box[3])<14?null:inside(a)}
+Studio.project({x,y,w,h,s,fx,ox,oy});window.areaProjection={x,y,h,s,fx,ox,oy}
+const signature=[x,y,h,s,fx,ox,oy,active.length,features.length,mode].join('/')
+for(const a of active){
+ const prev=projected.get(a.r)
+ if(prev?.signature===signature){Object.assign(a,prev.geom);continue}
+ let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity
+ a.path=a.r.map(ring=>{
+  const pairs=new Array(ring.length)
+  for(let i=0;i<ring.length;i++){
+   const p=ring[i],px=+(ox+(p[0]-x)*s*fx).toFixed(3),py=+(oy+(y+h-p[1])*s).toFixed(3)
+   l=Math.min(l,px);r=Math.max(r,px);t=Math.min(t,py);b=Math.max(b,py)
+   pairs[i]=px+','+py
+  }
+  return 'M'+pairs.join('L')+'Z'
+ }).join('')
+ a.box=[l,t,r-l,b-t]
+ a.rect=active.length>1500&&Math.min(r-l,b-t)<14?null:inside(a)
+ projected.set(a.r,{signature,geom:{path:a.path,box:a.box,rect:a.rect,rooms:a.rooms,center:a.center}})
+}
 }
 // Store maximal interior rectangles and the area centroid for each region.
 // Only compute the mask when the projected boundary changes.
@@ -970,14 +1020,17 @@ const color=(v,p=palettes[theme])=>v==null?'#e6eaf1':p[hi==lo?3:Math.min(5,Math.
 function ink(c){let [r,g,b]=c.slice(1).match(/../g).map(v=>parseInt(v,16));return r*.3+g*.59+b*.11>132?'#102b40':'#ffffff'}
 function txt(x,y,s,z,c='#18253a',weight=600,anchor='middle',limit=Infinity,face=outerFont.value){
 ctx.font=weight+' '+z+'px '+face+',Anek';z*=Math.min(1,limit/Math.max(1,ctx.measureText(s).width));return '<text font-family="'+face+',Anek,sans-serif" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-weight="'+weight+'" font-size="'+z+'" fill="'+c+'">'+esc(s)+'</text>'}
+function northShape(){
+ return '<path d="M10 1L19 24L10 18L1 24Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="currentColor"/><path d="M10 4L17 21.4L10 16.8Z" fill="var(--northLight,#fff)"/>'
+}
 function draw(){if(!features.length)return;Studio.selectionStatus()
 let nums=shown().map(a=>values[a.c]).filter(v=>v!=null);lo=Math.min(...nums);hi=Math.max(...nums);sample.textContent=demo?tr('Sample data','ಮಾದರಿ ಮಾಹಿತಿ'):nums.length+' / '+shown().length+tr(' filled',' ದಾಖಲೆಗಳು')
 let currentScale=valueScale.build(nums,shown().length);Finish.begin(currentScale,shown())
-let active=shown(),fg=transparentMap.checked?'#17283c':ink(backgrounds[ground][1]),side=W/H>1.15,square=W==H&&!Studio.subset()&&!mode&&!['Panchayat','Village'].includes(level),svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="'+fontSelect.value+',sans-serif">'+backdrop()+Studio.background()+(wmAbove.checked?'':stamp()),text=''
+let active=shown(),fg=transparentMap.checked?'#17283c':ink(backgrounds[ground][1]),side=W/H>1.15,square=W==H&&!Studio.subset()&&!mode&&!['Panchayat','Village'].includes(level),svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="'+fontSelect.value+',sans-serif"><g data-bed="1">'+backdrop()+Studio.background()+(wmAbove.checked?'':stamp())+'</g>',text=''
 const visibleSet=new Set(active);let extraPaths='',depth=+relief.value
 if(depth||raised.checked)svg+='<defs><filter id="mapLift" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="'+(depth||4)+'" stdDeviation="'+depth+'" flood-color="#071934" flood-opacity="'+(raised.checked?.55:.32)+'"/></filter></defs><g filter="url(#mapLift)">'
 let placements=[];features.forEach((a,i)=>{
-if(!visibleSet.has(a))return;let v=values[a.c],star=Finish.marked(a),c=star&&starOverride.checked?starFill.value:custom[a.c]||(currentScale?currentScale.color(v):color(v)),edge=Math.min(+weight.value*(isIndiaDetail(level)?(active.length>1500?.12:active.length>500?.25:.55):1)*(['Assembly','Village','India','India2011','Panchayat','Census','Taluk','Hobli','EduBlock'].includes(level)&&!mode?.48:1),a.rect?Math.min(a.rect[2],a.rect[3])*.14:4)
+if(!visibleSet.has(a))return;let v=values[a.c],star=Finish.marked(a),c=star&&starOverride.checked?starFill.value:custom[a.c]||(currentScale?currentScale.color(v):color(v)),edge=Math.min(+weight.value*(isIndiaDetail(level)?(active.length>1500?.12:active.length>500?.25:.55):1)*(['Assembly','Village','India','India2011','Panchayat','Census','Taluk','Hobli','EduBlock'].includes(level)&&!mode?.48:1),a.rect?Math.min(a.rect[2],a.rect[3])*(+weight.value>4?.24:.14):(+weight.value>4?12:4))
 if(level==='World'&&active.length>50)edge*=.44;c=Studio.fill(a,c);if(Studio.state().seamless)edge=0;a.lastFill=c;const row=$('r'+i);if(row)row.querySelector('input').value=c;if(!visibleSet.has(a))return
 extraPaths+=Finish.extra(i,edge,star)
 svg+='<path '+Finish.stroke(edge)+'data-i="'+i+'" id="p'+i+'" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke="'+Finish.gradientURL(Studio.state().gradients?.border,border.value)+'" stroke-width="'+edge+'" fill-opacity="'+(star?Finish.get('markFill')/100:1)+'" fill="'+Finish.fill(a,c)+'" d="'+a.path+'"/>'
@@ -989,37 +1042,54 @@ let choices=[lines];if(lines.length>1){choices.push([lines.join(' ')]);for(let m
 let fit=Finish.placeLabel(a,choices,show,Finish.number(v,Studio.number(v)),active.length==1?65:active.length<=8?36:active.length<=36?22:20,edge)
 if(!fit)return
 placements.push({fit,i,c})})
+commonSizes.hidden=!equalLabels.checked
+for(const input of [fontSize,numberScale,uniform,$('fxfit')])input.disabled=equalLabels.checked
+if(equalLabels.checked){
+ let size=65
+ for(const {fit} of placements)for(const r of fit.rows)size=Math.min(size,r.size)
+ size*=+commonSize.value/100
+ actualSize.value=commonSize.value+'%'
+ for(const {fit} of placements){
+  const scale=size/fit.rows[0].size
+  fit.builtW*=scale;fit.builtH*=scale
+  for(const r of fit.rows){r.ox*=scale;r.oy*=scale;r.size=size}
+ }
+}
 placements.forEach(({fit,i,c})=>{
 let {tx,ty,z,rows,blockH,builtW,builtH,spacing}=fit
 text+='<clipPath id="c'+i+'"><use href="#p'+i+'"/></clipPath><g clip-path="url(#c'+i+')" pointer-events="none">'
 if(labelGlass.checked)text+='<rect x="'+(tx-z*builtW/2)+'" y="'+(ty-z*builtH/2)+'" width="'+z*builtW+'" height="'+z*builtH+'" rx="3" fill="'+(ink(c)=='#ffffff'?'#061831':'#ffffff')+'" fill-opacity=".26" stroke="#fff" stroke-opacity=".4" stroke-width="'+z*.045+'"/>'
 for(let row of rows)text+=Finish.drawLine(row,tx,ty,c)
 text+='</g>'})
-svg+=(depth||raised.checked?'</g>':'')+extraPaths+Studio.overlay(active);svg+=(wmAbove.checked?stamp():'')+text
+svg+=(depth||raised.checked?'</g>':'')+'<g data-lines="1">'+(window.adminEdges?.(active)||'')+extraPaths+Studio.overlay(active)+'</g>';svg+='<g data-front="1">'+(wmAbove.checked?stamp():'')+'</g>'+text
 let max=side?330:square&&level.startsWith('India')?430:square?390:W-205,headingText=titleOn.checked?titleInput.value:''
-let caption=unit.value||(real()?resultName():'')||(adminMaps[key]?active.length+' '+(level=='Taluk'?'taluks':'hoblis')+' · '+adminMaps[key][0].split(' · ')[0]:mode?(level=='Assembly'?baseTitle+' · 8 Assembly seats':baseTitle):({EduDistrict:'35 education districts',EduBlock:'204 education blocks',Panchayat:features.length+' Gram Panchayats',D1981:'1981 · 19 districts',D1991:'1991 · 20 districts',D2001:'27 districts',D2011:'30 districts',Census:'176 census taluks',District:'31 districts',State:'State overview',Village:district.value+' district',Assembly:'224 Assembly constituencies',Lok:'28 Lok Sabha constituencies',India2011:'28 states & 7 union territories',India:'28 states & 8 union territories'})[level])
-if(kn()&&!unit.value)caption=knSub()
-if(isIndiaDetail(level)&&!unit.value)caption=mode?place(baseTitle):active.length+' '+tr(...({IndiaD:['district areas','ಜಿಲ್ಲಾ ಪ್ರದೇಶಗಳು'],IndiaT:['subdistrict areas','ತಾಲೂಕು ಪ್ರದೇಶಗಳು'],IndiaV:['mapped areas','ನಕ್ಷೆಯ ಪ್ರದೇಶಗಳು']})[level])
-if(!unit.value&&!real()&&(Studio.subset()||level==='World'||level==='CustomGeo'))caption=active.length+tr(' areas',' ಪ್ರದೇಶಗಳು')+(level==='World'?tr(' · Natural Earth · illustrative',' · ನ್ಯಾಚುರಲ್ ಅರ್ಥ್ · ಸೂಚಕ ನಕ್ಷೆ'):'')
+let caption=posterSub.value||(real()?resultName():'')||(adminMaps[key]?active.length+' '+(level=='Taluk'?'taluks':'hoblis')+' · '+adminMaps[key][0].split(' · ')[0]:mode?(level=='Assembly'?baseTitle+' · 8 Assembly seats':baseTitle):({EduDistrict:'35 education districts',EduBlock:'204 education blocks',Panchayat:features.length+' Gram Panchayats',D1981:'1981 · 19 districts',D1991:'1991 · 20 districts',D2001:'27 districts',D2011:'30 districts',Census:'176 census taluks',District:'31 districts',State:'State overview',Village:district.value+' district',Assembly:'224 Assembly constituencies',Lok:'28 Lok Sabha constituencies',India2011:'28 states & 7 union territories',India:'28 states & 8 union territories'})[level])
+if(kn()&&!posterSub.value)caption=knSub()
+if(isIndiaDetail(level)&&!posterSub.value)caption=mode?place(baseTitle):active.length+' '+tr(...({IndiaD:['district areas','ಜಿಲ್ಲಾ ಪ್ರದೇಶಗಳು'],IndiaT:['subdistrict areas','ತಾಲೂಕು ಪ್ರದೇಶಗಳು'],IndiaV:['mapped areas','ನಕ್ಷೆಯ ಪ್ರದೇಶಗಳು']})[level])
+if(!posterSub.value&&!real()&&(Studio.subset()||level==='World'||level==='CustomGeo'))caption=active.length+tr(' areas',' ಪ್ರದೇಶಗಳು')+(level==='World'?tr(' · Natural Earth · illustrative',' · ನ್ಯಾಚುರಲ್ ಅರ್ಥ್ · ಸೂಚಕ ನಕ್ಷೆ'):'')
+if(real()&&!posterSub.value)caption=caption.split(' · ')[0]
 caption=subOn.checked?(caption||({PUC:'32 PUC districts',Weather:'3 weather divisions',Regions:'4 weather regions'})[level]||'')+(demo?tr('  ·  Sample data','  ·  ಮಾದರಿ ದತ್ತಾಂಶ'):''):''
 if(headingText||caption){
 let colorHead=titleAuto.checked?fg:titleInk.value,t=+titleSize.value,u=+subSize.value
 ctx.font=headWeight.value+' '+t+'px '+outerFont.value+',Anek'
 let titleW=ctx.measureText(headingText).width;ctx.font='550 '+u+'px '+outerFont.value+',Anek'
 let span=Math.min(max,Math.max(titleW,ctx.measureText(caption).width)),ht=(headingText?t*1.12:0)+(caption?u*1.16:0)+28
-svg+=glassBox(32,32,span+48,ht)+txt(55,46+t*.83,headingText,t,colorHead,headWeight.value,'start',max)+txt(56,46+(headingText?t*1.12:0)+u*.87,caption,u,colorHead,550,'start',max)}
-if(north.checked)svg+=txt(W-68,61,tr('N','ಉ'),18,fg,800)+'<path d="M'+(W-68)+' 72l-15 43 15-11 15 11Z" fill="'+fg+'"/><path d="M'+(W-68)+' 79v22l10 8Z" fill="'+backgrounds[ground][1]+'"/>'
+let headShift=north.checked&&northCorner.value==='tl'?70:0
+svg+='<g data-map-heading="1" transform="translate('+headShift+' 0)">'+glassBox(32,32,span+48,ht)+(headingText?txt(55,46+t*.83,headingText,t,colorHead,headWeight.value,'start',max):'')+(caption?txt(56,46+(headingText?t*1.12:0)+u*.87,caption,u,colorHead,550,'start',max):'')+'</g>'}
+if(north.checked){
+ let nx=northCorner.value.endsWith('l')?68:W-68,ny=northCorner.value.startsWith('b')?H-160:0
+ if(northCorner.value==='tr'&&Studio.state().logo)nx-=Studio.state().logoSize+22
+ if(northCorner.value==='bl'&&Finish.legendVisible())ny-=105
+ const dark=fg==='#ffffff',arrowInk=dark?'#ffffff':'#162e46'
+ svg+='<g data-north="1" transform="translate('+nx+' '+(ny+60)+')" color="'+arrowInk+'">'+txt(0,0,tr('N','ಉ'),18,arrowInk,800)+'<g transform="translate(-16 8) scale(1.6)">'+northShape().replace('var(--northLight,#fff)',dark?'#243b59':'#fff')+'</g></g>'
+}
 const showKey=Finish.legendVisible()
-if(showKey&&currentScale)svg+=currentScale.render(fg,unit.value||(kn()?knLegend():real()?(selection.r?(percent()?'Change · percentage points':'Change · '+selection.field):selection.field):'Value'))
-else if(showKey&&nums.length){let x=side||square?54:(W-290)/2,y=H-96,colors=hi==lo?[color(lo)]:palettes[theme]
-let extra=[nums.length<active.length?'Gray = no data':'',Object.keys(custom).length?'Custom fills excluded':''].filter(Boolean).join('  ·  ')
-if(kn())extra=extra.replace('Gray = no data','ಬೂದು = ಮಾಹಿತಿ ಇಲ್ಲ').replace('Custom fills excluded','ಕೈಯಾರೆ ಬದಲಿಸಿದ ಬಣ್ಣಗಳನ್ನು ಹೊರತುಪಡಿಸಿ');let compact=square&&level.startsWith('India');if(compact)svg+='<g transform="translate(9 267) scale(.72)">'
-svg+=glassBox(x-20,y-47,330,extra?119:105)+txt(x,y-16,unit.value||(kn()?knLegend():real()?(selection.r?(percent()?'Change · percentage points':'Change · '+selection.field):selection.field):'Value'),18,fg,700,'start',290)
-colors.forEach((c,i)=>svg+='<rect x="'+(x+i*292/colors.length)+'" y="'+y+'" width="'+(292/colors.length-2)+'" height="16" rx="4" fill="'+c+'"/>')
-svg+=txt(x,y+42,formatResult(lo),18,fg,650,'start',140)+(hi!=lo?txt(x+290,y+42,formatResult(hi),18,fg,650,'end',140):'')
-if(extra)svg+=txt(x,y+61,extra,13,fg,500,'start',290);if(compact)svg+='</g>'}
+if(showKey&&currentScale){
+ const keyArt=currentScale.render(fg,'')
+ if(keyArt)svg+='<g data-value-key="true" pointer-events="none">'+keyArt+'</g>'
+}
 let sourceFooter=''
-if(real())sourceFooter+=txt(W/2,H-27,kn()?knSource():credit(),13,fg,600,'middle',W-52)
+if(real())sourceFooter+=txt(W/2,H-27,(kn()?knSource():credit()).replace(' · '+(kn()?labelsKn[selection.field]:selection.field),''),13,fg,600,'middle',W-52)
 if(education(level)||level=='PUC')sourceFooter+=txt(W/2,H-10,(kn()?'ಅಂದಾಜು ಶೈಕ್ಷಣಿಕ ಗಡಿಗಳು':'Estimated education '+(level=='EduBlock'?'blocks':'districts'))+' · UDISE+ via D. C. Nelson · LGD / BharatMaps · ODbL 1.0 · opendatacommons.org/licenses/odbl/1-0/',13,fg,600,'middle',W-52)
 if(adminMaps[key])sourceFooter+=txt(W/2,H-9,(key=='Taluk'?'LGD / BharatMaps · ': 'K-GIS / Samashti · ')+(kn()?({Taluk:'ತಾಲೂಕುಗಳು · ಅಂದಾಜು ಗಡಿಗಳು',TalukOld:'2018ಕ್ಕೂ ಹಿಂದಿನ ಅಂದಾಜು ತಾಲೂಕು ಗಡಿಗಳು',Hobli:'2020ರ ಹೋಬಳಿ ಗಡಿಗಳು',HobliOld:'2018ಕ್ಕೂ ಹಿಂದಿನ ಅಂದಾಜು ಹೋಬಳಿ ಗಡಿಗಳು'})[key]:adminMaps[key][1]),14,fg,600,'middle',W-45)
 if(level==='IMD'&&imdEra===30)sourceFooter+=txt(W/2,H-9,'DataMeet · 2011 · CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
@@ -1028,18 +1098,23 @@ if(isIndiaDetail(level))sourceFooter+=txt(W/2,H-9,indiaOffice()+(level==='IndiaV
 if(level==='India2011')sourceFooter+=txt(W/2,H-9,tr('Reconstructed 2011 boundaries · Survey of India','2011ರ ಅಂದಾಜು ಗಡಿಗಳು · ಭಾರತೀಯ ಸರ್ವೇಕ್ಷಣ ಇಲಾಖೆ'),13,fg,550,'middle',W-45)
 if(level.startsWith('D2'))sourceFooter+=txt(W/2,H-9,(kn()?'ಭಾರತದ ಜಿಲ್ಲೆಗಳು · DataMeet · ':'Districts of India · DataMeet · ')+level.slice(1)+(kn()?' · ಕರ್ನಾಟಕ · ':' · Karnataka extract · ')+'CC BY 2.5 IN · creativecommons.org/licenses/by/2.5/in/',13,fg,550,'middle',W-42)
 if(level=='Census')sourceFooter+=txt(W/2,H-9,'SHRUG · Asher, Lunt, Matsuura & Novosad (2021) · '+tr('Simplified','ಸರಳೀಕೃತ')+' · CC BY-NC-SA 4.0 · creativecommons.org/licenses/by-nc-sa/4.0/',13,fg,550,'middle',W-42)
-if(sourceFooter)svg+=sourceOn.checked?sourceFooter:'<desc>'+sourceFooter.replace(/<[^>]*>/g,' ').trim()+'</desc>'
-paper.innerHTML=svg+Finish.defs()+Studio.widgets(active)+Finish.frame(fg)+renderNotes()+'</svg>';changed()}
-function scale(z){zoom=Math.max(.5,Math.min(8,z));pct.textContent=Math.round(zoom*100)+'%';let mobile=innerWidth<=800,s=Math.min((view.clientWidth-(mobile?22:50))/W,(view.clientHeight-(mobile?18:42))/H)*zoom;paper.style.width=W*s+'px';paper.style.height=H*s+'px'}
+if(posterSource.value.trim())sourceFooter+=txt(W/2,H-(sourceFooter?45:27),posterSource.value.trim(),14,fg,600,'middle',W-52)
+if(sourceFooter)svg+=sourceOn.checked?'<g data-map-source="1">'+sourceFooter+'</g>':'<desc>'+sourceFooter.replace(/<[^>]*>/g,' ').trim()+'</desc>'
+paper.innerHTML=svg+Finish.defs()+Studio.widgets(active)+'<g data-rim="1">'+Finish.frame(fg)+'</g>'+renderNotes()+'</svg>';changed()}
+function scale(z){zoom=Math.max(.5,Math.min(8,z));pct.textContent=Math.round(zoom*100)+'%';let s=Math.max(0,Math.min((view.clientWidth-18)/W,(view.clientHeight-18)/H))*zoom;paper.style.width=W*s+'px';paper.style.height=H*s+'px';window.fitAtlas?.()}
 new ResizeObserver(()=>scale(zoom)).observe(view);minus.onclick=()=>scale(zoom/1.25);plus.onclick=()=>scale(zoom*1.25);fit.onclick=()=>scale(1)
-ratio.onchange=()=>{layout();draw();scale(1)};let pending;stylePanel.oninput=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(draw)};fontSelect.onchange=async()=>{await document.fonts.load('700 16px '+fontSelect.value);draw()}
-paper.onpointermove=e=>{let a=features[e.target.dataset.i];tip.hidden=!a;if(a){tip.textContent=labelFor(a)+'  ·  '+(formatResult(values[a.c])??'No data');tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-10,e.clientX+14))+'px';tip.style.top=e.clientY-45+'px'}}
-paper.onpointerleave=()=>tip.hidden=true;paper.onclick=e=>{let i=e.target.dataset.i;if(i==null)return;tip.hidden=true;tabs(true);query.value=features.length>1000?String(features[i].c):'';query.oninput();if(!$('r'+i)){pageLimit=features.length;table(false)}let n=$('r'+i).lastChild;n.scrollIntoView({block:'center'});n.focus();n.select()}
+ratio.onchange=()=>{layout();draw();scale(1);view.scrollTo(0,0)};let pending;stylePanel.oninput=e=>{cancelAnimationFrame(pending);clearTimeout(window.edgeDelay)
+ if(features.length>350&&[border,weight,lineAlpha].includes(e.target)){
+  window.edgeDelay=setTimeout(draw,110)
+ }else pending=requestAnimationFrame(draw)
+};fontSelect.onchange=async()=>{await document.fonts.load('700 16px '+fontSelect.value);draw()}
+paper.onpointerup=e=>{if(e.pointerType!=='mouse')tip.hidden=true};paper.onpointermove=e=>{if(e.pointerType==='touch'){tip.hidden=true;return}let a=features[e.target.dataset.i];tip.hidden=!a;if(a){tip.textContent=labelFor(a)+'  ·  '+(formatResult(values[a.c])??'No data');tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-10,e.clientX+14))+'px';tip.style.top=e.clientY-45+'px'}}
+paper.onpointerleave=()=>tip.hidden=true;paper.onclick=e=>{let i=e.target.dataset.i;if(i==null)return;tip.hidden=true;tabs(true);query.value=features.length>400?String(features[i].c):'';query.oninput();if(!$('r'+i)){pageLimit=features.length;table(false)}let n=$('r'+i).lastChild;window.hideQuick?.();n.scrollIntoView({block:'nearest'});n.focus({preventScroll:true});n.select()}
 const geography=fetch('taluks.json').then(r=>r.json()).then(a=>{taluks=a;district.replaceChildren(...[...new Set(a.map(t=>t.d))].sort().map(d=>new Option(d,d)));district.value='Udupi';setTaluks()});groundsUI()
 </script>
 <script>
 function popup(h,html){heading.textContent=h;bodyBox.innerHTML=html;modal.showModal()}
-about.onclick=()=>popup('Map sources','<p><b>World</b> · Natural Earth with India derived from the Survey of India district layer below. Simplified for display.</p><p><b>India Map</b> · Survey of India <a target="_blank" href="https://surveyofindia.gov.in/pages/administrative-boundary-data-base-abdb-">ABDB</a>, November 2026 district and subdistrict files, and <a target="_blank" href="https://surveyofindia.gov.in/pages/village-boundary-data-base-of-entire-india">state village files</a>. Simplified for display. Village coverage is partial and includes named urban units. Unassigned shapes and local IDs are not official LGD counts. Village editions can differ from the district layer.</p><p><b>2026 Southwest monsoon</b> · <a href="https://nwdp.nwic.gov.in/dataset/rainfall-daily-imd/resource/8752174f-1d17-4aaf-8058-2eb396f50157" target="_blank" rel="noopener">IMD via National Water Informatics Centre</a>. Cumulative actual, normal and departure from 1 June through 30 September, except Vijayapura through 29 September, from the <a href="https://raw.githubusercontent.com/sayantan-aquacarta/rainfall-pipeline/2b1789e4e4629d0992b19e04126da21e8507b115/data/raw_pdf/imd_2026-09-30_d6a68a63.pdf" target="_blank" rel="noopener">IMD Hydromet bulletin dated 29 September 2026</a>. No 2025 or 2026 annual totals.</p><p><b>IMD District Rainfall</b> · <a href="https://imdpune.gov.in/library/public/e-book110.pdf" target="_blank">IMD Pune 1901–2010</a> and Rainfall Statistics of India, 2012–2024 (district seasonal and annual tables). No 2011 record included. The archive uses retrospective district names. The 2011 map represents the 30 reporting districts through 2022, including undivided Ballari. The current map represents 31 from 2023. These are reference boundaries, not exact historical outlines for every year. Ramanagara is labelled Bengaluru South on the current map.</p><p><b>Compare years</b> · Selected year minus comparison year. Rates use percentage points. Grey means no matched record. Editing switches to custom data.</p><p><b>Rainfall</b> · <a href="https://ksndmc.org/Rainfall_Info.aspx/Reports/Annual" target="_blank">KSNDMC annual reports</a>, district summaries and matched taluk and hobli records. Normal periods may differ. Four KSNDMC regions and three IMD subdivisions use grouped district outlines. IMD Pune actuals for <a href="https://imdpune.gov.in/cmpg/subdivrainfall/coastalkarnataka.html" target="_blank">Coastal</a>, <a href="https://www.imdpune.gov.in/cmpg/subdivrainfall/northintkarnataka.html" target="_blank">North Interior</a> and <a href="https://imdpune.gov.in/cmpg/subdivrainfall/southinteriorkarnataka.html" target="_blank">South Interior</a>. Seasonal sums use published monthly values.</p><p><b>Census of India</b> · <a href="https://censusindia.gov.in/nada/index.php/catalog/43362" target="_blank">Karnataka A-02</a> on 2011 geography and <a href="https://censusindia.gov.in/census.website/data/population-finder" target="_blank">2011 PCA</a>. 2001 groups recombine Yadgir, Ramanagara and Chikkaballapura with former districts. The current map splits Ladakh and combines the western territories. <b>India States · 2011</b> uses <a href="https://censusindia.gov.in/nada/index.php/catalog/6191" target="_blank">Census of India 2011 · PCA SD, Office of the Registrar General and Census Commissioner, India</a>. Literacy covers ages seven and above. The historical layer reconstructs state groupings from simplified Survey of India outlines. It combines Andhra Pradesh with Telangana and Jammu and Kashmir with Ladakh, and separates Daman and Diu from Dadra and Nagar Haveli. Local border changes may differ from the original census maps.</p><p><b>SSLC &amp; II PUC</b> · KSEAB, Karnataka Economic Survey 2023–24 and 2025–26 via <a href="https://data.opencity.in/dataset/economic-survey-of-karnataka-2025-26" target="_blank">OpenCity</a>. PUC uses estimated groupings. Exam coverage varies by year. Check source terms before reuse.</p>'+'<p><b>SSLC 2026</b> · Karnataka School Examination and Assessment Board, Best of 2 consolidated workbook. PRO-4 and PRO-8 report regular freshers excluding Morarji Desai and Corporation schools. Statewide, 730,891 of 745,395 passed (98.05%). Block names were matched to map labels within each district. Udupi North maps to Brahmavara and Udupi South to Udupi.</p><p><b>Education districts and blocks</b> · Estimates using operational school locations from <a target="_blank" href="https://github.com/DavidChristopherNelson/india-school-coordinates">India School Coordinates, David Christopher Nelson</a> (UDISE+, Government of India, September 2026 extract). Many coordinates date from 2019–2021. Each revenue taluk uses its most common block unless several blocks have significant school coverage. In those areas nearby schools determine the split. Districts combine their education blocks. These estimates are unsuitable for admission or jurisdiction decisions.</p><p><a href="Education-ODbL.zip" download>Download both derived databases and method</a> · <a target="_blank" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Retain credit and provide access to the derived database when publicly sharing the map.</p><p><b>Taluks and hoblis</b> · <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/subdistricts">LGD / BharatMaps</a> supplies 234 taluk polygons. Six newer areas are estimated from mapped villages (Arakera, Chelur, Harohalli, Manchenahalli, Terdal and Yaragatti). Missing villages may affect their parent areas.</p><p><a target="_blank" href="https://github.com/samashti/KGIS">K-GIS via Nikhil S Hubballi, Samashti</a> · December 2020 hobli outlines grouped by code. Each is listed under the present taluk with the largest overlap. Ullala, Kushalnagar and Terdal have no separate hobli group. Both repositories mark the relevant files CC0.</p><p>Pre-2018 estimates group 2020 boundary pieces by the most frequent legacy village BhuCode prefix, using four digits for taluks and nine for hoblis. Labels use mapped names. These estimates may miss village transfers or earlier names. They are separate from the 2011 Census maps.</p><p>2001 and 2011 districts · <a target="_blank" href="https://github.com/datameet/maps/tree/master/Districts">Districts of India, DataMeet</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 India</a>. The 2001 and 2011 maps and the IMD 30-district layer use an adjusted Udupi–Dakshina Kannada edge from LGD / BharatMaps, reflecting the <a href="https://censusindia.gov.in/nada/index.php/catalog/45518/download/49722/61_38576_2001_GPT.pdf" target="_blank">1998 Mudbidri transfer</a>. The approximate 1991 and 1981 editions regroup the 2001 map using taluk boundaries to return parts of Davanagere to Bellary, Shimoga and Chitradurga. Both include Udupi in Dakshina Kannada. The 1981 edition also combines Bangalore Rural and Bangalore. Use custom data for those editions. Historical rainfall and population series retain their published reporting groups. Keep attribution on published maps.</p><p>Gram Panchayats use simplified <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/panchayats">LGD / BharatMaps boundaries</a>. Only coded areas appear. Multi-part panchayats are grouped by code under the district and block of their largest piece.</p><p>2011 taluks use simplified <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/census-2011">SHRUG census subdistricts</a> (Asher, Lunt, Matsuura &amp; Novosad, 2021, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). Three areas outside any subdistrict are blank. Older scans come from the Census of India. Open each scan for its source PDF.</p><p>India uses simplified <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/states">Survey of India state boundaries</a>. Karnataka Assembly and Lok Sabha polygons come from <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/constituencies">LGD / BharatMaps</a>. Only numbered seats are shown. An unnumbered area in Bengaluru is left blank in the Assembly layer. Election names may differ from district names.</p><p>District and village names follow the <a href="https://github.com/mchittineni/india-village-finder/releases/tag/v1.5.21" target="_blank">21 December 2026 LGD directory</a> from the Ministry of Panchayati Raj, Government of India (GODL-India).</p><p>Boundaries are simplified from LGD / BharatMaps via <a href="https://github.com/ramSeraph/indian_admin_boundaries/releases" target="_blank">Indian Administrative Boundaries</a> and DataMeet. The state outline combines 31 districts. Source polygons include older surveys and may differ from recent notifications.</p><p>30,049 of 30,753 village codes matched polygons across 240 taluks. Gaps can include towns or unmatched villages. For visualization only.</p><p>Values are examples until you enter your own. Edits stay in this tab until reload. Download your table from Import data to keep a copy.</p>')
+about.onclick=()=>popup('Map sources',(level==='World'&&!editor.hidden?'<p><b>World</b> · Natural Earth with India derived from the Survey of India district layer below. Simplified for display.</p>':'')+'<p><b>India Map</b> · Survey of India <a target="_blank" href="https://surveyofindia.gov.in/pages/administrative-boundary-data-base-abdb-">ABDB</a>, November 2026 district and subdistrict files, and <a target="_blank" href="https://surveyofindia.gov.in/pages/village-boundary-data-base-of-entire-india">state village files</a>. Simplified for display. Village coverage is partial and includes named urban units. Unassigned shapes and local IDs are not official LGD counts. Village editions can differ from the district layer.</p><p><b>2026 Southwest monsoon</b> · <a href="https://nwdp.nwic.gov.in/dataset/rainfall-daily-imd/resource/8752174f-1d17-4aaf-8058-2eb396f50157" target="_blank" rel="noopener">IMD via National Water Informatics Centre</a>. Cumulative actual, normal and departure from 1 June through 30 September, except Vijayapura through 29 September, from the <a href="https://raw.githubusercontent.com/sayantan-aquacarta/rainfall-pipeline/2b1789e4e4629d0992b19e04126da21e8507b115/data/raw_pdf/imd_2026-09-30_d6a68a63.pdf" target="_blank" rel="noopener">IMD Hydromet bulletin dated 29 September 2026</a>. No 2025 or 2026 annual totals.</p><p><b>IMD District Rainfall</b> · <a href="https://imdpune.gov.in/library/public/e-book110.pdf" target="_blank">IMD Pune 1901–2010</a> and Rainfall Statistics of India, 2012–2024 (district seasonal and annual tables). No 2011 record included. The archive uses retrospective district names. The 2011 map represents the 30 reporting districts through 2022, including undivided Ballari. The current map represents 31 from 2023. These are reference boundaries, not exact historical outlines for every year. Ramanagara is labelled Bengaluru South on the current map.</p><p><b>Compare years</b> · Selected year minus comparison year. Rates use percentage points. Grey means no matched record. Editing switches to custom data.</p><p><b>Rainfall</b> · <a href="https://ksndmc.org/Rainfall_Info.aspx/Reports/Annual" target="_blank">KSNDMC annual reports</a>, district summaries and matched taluk and hobli records. Normal periods may differ. Four KSNDMC regions and three IMD subdivisions use grouped district outlines. IMD Pune actuals for <a href="https://imdpune.gov.in/cmpg/subdivrainfall/coastalkarnataka.html" target="_blank">Coastal</a>, <a href="https://www.imdpune.gov.in/cmpg/subdivrainfall/northintkarnataka.html" target="_blank">North Interior</a> and <a href="https://imdpune.gov.in/cmpg/subdivrainfall/southinteriorkarnataka.html" target="_blank">South Interior</a>. Seasonal sums use published monthly values.</p><p><b>Census of India</b> · <a href="https://censusindia.gov.in/nada/index.php/catalog/43362" target="_blank">Karnataka A-02</a> on 2011 geography and <a href="https://censusindia.gov.in/census.website/data/population-finder" target="_blank">2011 PCA</a>. 2001 groups recombine Yadgir, Ramanagara and Chikkaballapura with former districts. The current map splits Ladakh and combines the western territories. <b>India States · 2011</b> uses <a href="https://censusindia.gov.in/nada/index.php/catalog/6191" target="_blank">Census of India 2011 · PCA SD, Office of the Registrar General and Census Commissioner, India</a>. Literacy covers ages seven and above. The historical layer reconstructs state groupings from simplified Survey of India outlines. It combines Andhra Pradesh with Telangana and Jammu and Kashmir with Ladakh, and separates Daman and Diu from Dadra and Nagar Haveli. Local border changes may differ from the original census maps.</p><p><b>SSLC &amp; II PUC</b> · KSEAB, Karnataka Economic Survey 2023–24 and 2025–26 via <a href="https://data.opencity.in/dataset/economic-survey-of-karnataka-2025-26" target="_blank">OpenCity</a>. PUC uses estimated groupings. Exam coverage varies by year. Check source terms before reuse.</p>'+'<p><b>SSLC 2026</b> · Karnataka School Examination and Assessment Board, Best of 2 consolidated workbook. PRO-4 and PRO-8 report regular freshers excluding Morarji Desai and Corporation schools. Statewide, 730,891 of 745,395 passed (98.05%). Block names were matched to map labels within each district. Udupi North maps to Brahmavara and Udupi South to Udupi.</p><p><b>Education districts and blocks</b> · Estimates using operational school locations from <a target="_blank" href="https://github.com/DavidChristopherNelson/india-school-coordinates">India School Coordinates, David Christopher Nelson</a> (UDISE+, Government of India, September 2026 extract). Many coordinates date from 2019–2021. Each revenue taluk uses its most common block unless several blocks have significant school coverage. In those areas nearby schools determine the split. Districts combine their education blocks. These estimates are unsuitable for admission or jurisdiction decisions.</p><p><a href="Education-ODbL.zip" download>Download both derived databases and method</a> · <a target="_blank" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Retain credit and provide access to the derived database when publicly sharing the map.</p><p><b>Taluks and hoblis</b> · <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/subdistricts">LGD / BharatMaps</a> supplies 234 taluk polygons. Six newer areas are estimated from mapped villages (Arakera, Chelur, Harohalli, Manchenahalli, Terdal and Yaragatti). Missing villages may affect their parent areas.</p><p><a target="_blank" href="https://github.com/samashti/KGIS">K-GIS via Nikhil S Hubballi, Samashti</a> · December 2020 hobli outlines grouped by code. Each is listed under the present taluk with the largest overlap. Ullala, Kushalnagar and Terdal have no separate hobli group. Both repositories mark the relevant files CC0.</p><p>Pre-2018 estimates group 2020 boundary pieces by the most frequent legacy village BhuCode prefix, using four digits for taluks and nine for hoblis. Labels use mapped names. These estimates may miss village transfers or earlier names. They are separate from the 2011 Census maps.</p><p>2001 and 2011 districts · <a target="_blank" href="https://github.com/datameet/maps/tree/master/Districts">Districts of India, DataMeet</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/2.5/in/">CC BY 2.5 India</a>. The 2001 and 2011 maps and the IMD 30-district layer use an adjusted Udupi–Dakshina Kannada edge from LGD / BharatMaps, reflecting the <a href="https://censusindia.gov.in/nada/index.php/catalog/45518/download/49722/61_38576_2001_GPT.pdf" target="_blank">1998 Mudbidri transfer</a>. The approximate 1991 and 1981 editions regroup the 2001 map using taluk boundaries to return parts of Davanagere to Bellary, Shimoga and Chitradurga. Both include Udupi in Dakshina Kannada. The 1981 edition also combines Bangalore Rural and Bangalore. Use custom data for those editions. Historical rainfall and population series retain their published reporting groups. Keep attribution on published maps.</p><p>Gram Panchayats use simplified <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/panchayats">LGD / BharatMaps boundaries</a>. Only coded areas appear. Multi-part panchayats are grouped by code under the district and block of their largest piece.</p><p>2011 taluks use simplified <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/census-2011">SHRUG census subdistricts</a> (Asher, Lunt, Matsuura &amp; Novosad, 2021, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). Three areas outside any subdistrict are blank. Older scans come from the Census of India. Open each scan for its source PDF.</p><p>India uses simplified <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/states">Survey of India state boundaries</a>. Karnataka Assembly and Lok Sabha polygons come from <a target="_blank" href="https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/constituencies">LGD / BharatMaps</a>. Only numbered seats are shown. An unnumbered area in Bengaluru is left blank in the Assembly layer. Election names may differ from district names.</p><p>District and village names follow the <a href="https://github.com/mchittineni/india-village-finder/releases/tag/v1.5.21" target="_blank">21 December 2026 LGD directory</a> from the Ministry of Panchayati Raj, Government of India (GODL-India).</p><p>Boundaries are simplified from LGD / BharatMaps via <a href="https://github.com/ramSeraph/indian_admin_boundaries/releases" target="_blank">Indian Administrative Boundaries</a> and DataMeet. The state outline combines 31 districts. Source polygons include older surveys and may differ from recent notifications.</p><p>30,049 of 30,753 village codes matched polygons across 240 taluks. Gaps can include towns or unmatched villages. For visualization only.</p><p>Values are examples until you enter your own. Edits stay in this tab until reload. Download your table from Import data to keep a copy.</p>')
 clearBtn.onclick=()=>{popup('Clear values?','<p>This removes all numbers and custom fills from the current map.</p><button class=primary id=confirmClear>Clear values</button>');confirmClear.onclick=()=>{customResults();values={};custom={};demo=false;table();draw();modal.close()}}
 function download(b,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(b);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 importBtn.onclick=()=>{if(!key)return;popup('Import '+models[level][4].toLowerCase()+' data','<p>Paste two columns from a spreadsheet or choose a CSV. Use the name, UDISE district or block code, LGD code, census code or constituency number, followed by a number. Import replaces values and colors for the entire map, including areas outside the current focus.</p><input type=file id=file accept=".csv,.tsv,.txt"><textarea id=paste rows=6 placeholder="'+esc(features[0].n)+',42"></textarea><small id=report></small><button id=applyBtn class=primary>Apply data</button><button id=csv>Download current table as CSV</button>')
@@ -1091,7 +1166,7 @@ exportBtn.onclick=()=>{
   $('formatHint').textContent=vector?tr('Sharp at any size.','ಯಾವುದೇ ಗಾತ್ರದಲ್ಲಿ ಸ್ಪಷ್ಟ.'):fmt.value==='png'?tr('Large images need more memory on mobile.','ದೊಡ್ಡ ಚಿತ್ರಗಳಿಗೆ ಹೆಚ್ಚು ಮೆಮೊರಿ ಬೇಕು.'):tr('Transparent areas appear white.','ಪಾರದರ್ಶಕ ಭಾಗಗಳು ಬಿಳಿಯಾಗಿ ಕಾಣುತ್ತವೆ.')+(fmt.value==='pdf'?tr(' Single-page image PDF.',' ಒಂದೇ ಪುಟದ ಚಿತ್ರ PDF.'):'')
   return [w,h]
  }
- aspect.onchange=()=>{ratio.value=aspect.value;remember('ratio',ratio.value);ratio.onchange();dims()}
+ aspect.onchange=()=>{ratio.value=aspect.value;ratio.dispatchEvent(new Event('change',{bubbles:true}));dims()}
  fmt.onchange=()=>{remember('mapFormat',fmt.value);dims()}
  size.onchange=()=>{remember('res',size.value);dims()};dims()
  save.onclick=async()=>{
@@ -1119,4 +1194,4 @@ exportBtn.onclick=()=>{
   finally{c.width=0;if(url)URL.revokeObjectURL(url);controls.forEach(x=>x.disabled=false);save.textContent=label}
  }
 }
-</script><script src="scales.js?v=36"></script><link rel="stylesheet" href="plus.css?v=36"><script src="plus.js?v=36"></script><script src="finish.js?v=36"></script><script src="projects.js?v=36"></script><script src="preferences.js?v=36"></script></html>
+</script><script src="scales.js?v=44"></script><link rel="stylesheet" href="plus.css?v=36"><script src="plus.js?v=42"></script><script src="finish.js?v=44"></script><script src="projects.js?v=44"></script><script src="preferences.js?v=36"></script><link rel="stylesheet" href="preview.css?v=37a"><script src="preview.js?v=37"></script><link rel="stylesheet" href="atlas.css?v=44"><script src="atlas.js?v=44"></script><script src="quick.js?v=40"></script></html>

@@ -5,7 +5,7 @@ function categoryHeading(cats){
 const valueScale=(()=>{
  const box=$('scaleBox'),field=$('scaleState')
  const rain=[100,500,1000,2000,3000,4000],rainColors=['#ffe332','#a3df75','#13834c','#77d6ff','#2166dd','#833bbc','#ef3434']
- const defaults=()=>({method:'classic',design:'auto',direction:'auto',place:'auto',lw:292,lh:20,gap:4,radius:6,fs:17,bold:true,heading:true,head:'',paper:false,paperInk:'#ffffff',alpha:85,autoInk:true,letter:'#17283c',lx:0,ly:100,palette:'theme',rangePalette:'own',round:true,reverse:false,split:false,count:6,ticks:4,missing:'#cbd1da',zero:'#ffffff',limits:rain.slice(),colors:rainColors.slice(),labels:[],floor:'',ceil:''})
+ const defaults=()=>({method:'classic',design:'auto',direction:'auto',place:'auto',lw:292,lh:20,gap:4,radius:6,fs:17,bold:true,heading:true,head:'',paper:false,paperInk:'#ffffff',alpha:85,autoInk:true,letter:'#17283c',lx:0,ly:100,palette:'theme',rangePalette:'own',round:true,reverse:false,split:false,count:6,ticks:4,showMissing:false,missing:'#cbd1da',zero:'#ffffff',limits:rain.slice(),colors:rainColors.slice(),labels:[],floor:'',ceil:''})
  let s=defaults(),last='',language=''
  const ramps={viridis:['#fde725','#7ad151','#22a884','#2a788e','#414487','#440154'],ocean:['#effaff','#96e1fa','#269bd4','#174d9e','#091f50'],forest:['#f2ffe5','#a7df80','#37a566','#00563e'],heat:['#1eae81','#ffec89','#ff9738','#cb2534'],balance:['#b02542','#ffbd85','#fff9ea','#8ac9ee','#2248a3'],cividis:['#00224e','#434e6c','#7d7c78','#bcae6c','#fee838']}
  function blend(p,t){
@@ -109,7 +109,7 @@ const valueScale=(()=>{
   return s.rangePalette==='own'?p:s.colors.map((_,i)=>blend(p,i/(s.colors.length-1)))
  }
  const num=n=>n.toLocaleString('en-IN',{maximumFractionDigits:4})
- const missing=()=>tr('No data','ಮಾಹಿತಿ ಇಲ್ಲ')
+ const missing=()=>tr('No Value','ಮೌಲ್ಯ ಇಲ್ಲ')
  const pick=(name,opts)=>'<select data-key="'+name+'">'+Object.entries(opts).map(([k,v])=>'<option value="'+k+'" '+(s[name]==k?'selected':'')+'>'+v+'</option>').join('')+'</select>'
  const toggle=(k,t)=>'<label class=center>'+t+'<input class=push type=checkbox data-key="'+k+'" '+(s[k]?'checked':'')+'></label>'
  const chip=(k,c,t)=>'<input type=color data-key="'+k+'" value="'+c+'" aria-label="'+t+'">'
@@ -127,7 +127,7 @@ const valueScale=(()=>{
     if(['smooth','steps','log','diverge'].includes(s.method))h+='<div class=scaleActions>'+['floor','ceil'].map((k,i)=>'<label>'+(i?tr('Maximum','ಗರಿಷ್ಠ'):tr('Minimum','ಕನಿಷ್ಠ'))+'<input type=number step=any data-key="'+k+'" placeholder="'+tr('Auto','ಸ್ವಯಂ')+'" value="'+s[k]+'"></label>').join('')+'</div>'
     else h+='<small>'+tr('Colours follow rank. Equal values share a colour.','ಶ್ರೇಣಿಯ ಪ್ರಕಾರ ಬಣ್ಣ. ಸಮಾನ ಮೌಲ್ಯಗಳಿಗೆ ಒಂದೇ ಬಣ್ಣ.')+'</small>'
    }
-   h+=toggle('split',tr('Separate zero','ಸೊನ್ನೆಗೆ ಪ್ರತ್ಯೇಕ ಬಣ್ಣ'))+'<div class=scaleActions><label>'+chip('missing',s.missing,missing())+' '+missing()+'</label>'+(s.split?'<label>'+chip('zero',s.zero,'0')+' 0</label>':'')+'</div>'
+   h+=toggle('split',tr('Separate zero','ಸೊನ್ನೆಗೆ ಪ್ರತ್ಯೇಕ ಬಣ್ಣ'))+(s.split?'<label>'+chip('zero',s.zero,'0')+' 0</label>':'')
    if(custom){
     h+='<small>'+tr('Each upper limit is included. Zero uses its own colour when enabled.','ಮೇಲಿನ ಮಿತಿ ಸೇರಿದೆ. ಆಯ್ಕೆ ಮಾಡಿದರೆ ಸೊನ್ನೆಗೆ ಪ್ರತ್ಯೇಕ ಬಣ್ಣ.')+'</small>'
     rangeFills().forEach((c,i)=>{h+='<div class=scaleRow>'+chip('colors:'+i,c,tr('Colour','ಬಣ್ಣ')+' '+(i+1))+(i<s.limits.length?'<input type=number step=any data-key="limits:'+i+'" aria-label="≤" value="'+s.limits[i]+'">':'<span>'+tr('Above','ಮೇಲೆ')+'</span>')+'<input type=text maxlength=30 placeholder="'+tr('Label','ಹೆಸರು')+'" data-key="labels:'+i+'" value="'+esc(s.labels[i]||'').replaceAll('"','&quot;')+'">'+(i<s.limits.length&&s.limits.length>1?btn('remove:'+i,'−'):'')+'</div>'})
@@ -135,13 +135,14 @@ const valueScale=(()=>{
    }
    h+='<small role=status></small>'
   }
+  h+=toggle('showMissing',tr('Show No Value','ಮೌಲ್ಯ ಇಲ್ಲ ತೋರಿಸಿ'))+'<label class=center>'+tr('No Value colour','ಮೌಲ್ಯ ಇಲ್ಲದ ಬಣ್ಣ')+chip('missing',s.missing,missing())+'</label>'
   const opened=box.querySelector('details')?.open
   const range=(k,t,a,b)=>'<label>'+t+'<input type=range data-key="'+k+'" min="'+a+'" max="'+b+'" value="'+s[k]+'"></label>'
   h+='<details class="legendSettings" '+(opened?'open':'')+'><summary>'+tr('Legend design','ಬಣ್ಣಪಟ್ಟಿ ವಿನ್ಯಾಸ')+'</summary><div>'
   h+=pick('design',{auto:tr('Default • compact','ಮೂಲ • ಚಿಕ್ಕದು'),gradient:tr('Straight gradient','ನೇರ ಬಣ್ಣಪಟ್ಟಿ'),pill:tr('Rounded gradient','ದುಂಡಾದ ಬಣ್ಣಪಟ್ಟಿ'),boxes:tr('Separate boxes','ಪ್ರತ್ಯೇಕ ಚೌಕಗಳು'),joined:tr('Joined boxes','ಜೋಡಿಸಿದ ಚೌಕಗಳು'),soft:tr('Rounded boxes','ದುಂಡಂಚಿನ ಚೌಕಗಳು'),dots:tr('Circles','ವೃತ್ತಗಳು'),list:tr('Vertical colour list','ಲಂಬ ಬಣ್ಣದ ಪಟ್ಟಿ')})
   h+=pick('direction',{auto:tr('Automatic orientation','ಸ್ವಯಂ ದಿಕ್ಕು'),h:tr('Horizontal','ಅಡ್ಡ'),v:tr('Vertical','ಲಂಬ')})
   h+=pick('place',{auto:tr('Automatic labels','ಸ್ವಯಂ ಗುರುತುಗಳು'),ends:tr('Minimum & maximum','ಕನಿಷ್ಠ ಮತ್ತು ಗರಿಷ್ಠ'),mid:tr('Min, middle & max','ಕನಿಷ್ಠ, ಮಧ್ಯ ಮತ್ತು ಗರಿಷ್ಠ'),below:tr('Below each colour','ಬಣ್ಣದ ಕೆಳಗೆ'),inside:tr('Inside each colour','ಬಣ್ಣದ ಒಳಗೆ'),beside:tr('Beside each colour','ಬಣ್ಣದ ಪಕ್ಕದಲ್ಲಿ')})
-  h+=toggle('heading',tr('Show heading','ಶೀರ್ಷಿಕೆ ತೋರಿಸಿ'))+'<input type=text maxlength=55 data-key=head placeholder="'+tr('Heading • automatic','ಶೀರ್ಷಿಕೆ • ಸ್ವಯಂ')+'" value="'+esc(s.head)+'">'
+  h+=toggle('heading',tr('Show heading','ಶೀರ್ಷಿಕೆ ತೋರಿಸಿ'))+'<input type=text maxlength=55 data-key=head placeholder="'+tr('Optional legend title','ಬಣ್ಣಪಟ್ಟಿಯ ಶೀರ್ಷಿಕೆ')+'" value="'+esc(s.head)+'">'
   h+='<div class=scaleActions>'+range('lw',tr('Width','ಅಗಲ'),125,700)+range('lh',tr('Box height','ಎತ್ತರ'),10,60)+range('gap',tr('Spacing','ಅಂತರ'),0,20)+range('radius',tr('Corners','ಮೂಲೆಗಳು'),0,30)+range('lx',tr('Left → Right','ಎಡ → ಬಲ'),0,100)+range('ly',tr('Top → Bottom','ಮೇಲೆ → ಕೆಳಗೆ'),0,100)+'</div>'
   h+=range('fs',tr('Font size','ಅಕ್ಷರ ಗಾತ್ರ'),10,36)+toggle('bold',tr('Bold','ದಪ್ಪ'))+toggle('autoInk',tr('Automatic text colour','ಸ್ವಯಂ ಅಕ್ಷರ ಬಣ್ಣ'))
   if(!s.autoInk)h+='<label>'+chip('letter',s.letter,'Aa')+' '+tr('Text colour','ಅಕ್ಷರ ಬಣ್ಣ')+'</label>'
@@ -196,17 +197,28 @@ const valueScale=(()=>{
   previews(classic?6:smooth?0:!list.length&&!manual?count:cuts.length+1)
   let fills=manual?rangeFills():sample(p,cuts.length+1)
   const fraction=x=>max===min?.5:log?(lg(x)-lg(min))/(lg(max)-lg(min)):rank?positions.get(x)??0:(x-min)/(max-min)
-  const baseFill=x=>classic?color(x,p):x==null?s.missing:s.split&&x===0?s.zero:smooth?blend(p,fraction(x)):fills[cuts.filter(b=>x>b).length]
-  const fillFor=x=>Finish.special(x,baseFill(x))
+  const baseFill=x=>x==null?s.missing:x===0?(s.split&&!classic?s.zero:s.missing):classic?color(x,p):smooth?blend(p,fraction(x)):fills[cuts.filter(b=>x>b).length]
+  const fillFor=x=>x===0&&!Finish.get('zeroOn')&&(classic||!s.split)?Finish.special(null,s.missing):Finish.special(x,baseFill(x))
   const split=Finish.get('zeroOn')||!classic&&s.split
-  function bucket(x){return x==null?'missing':split&&x===0?'zero':smooth?'ramp':'b'+(classic?(hi===lo?0:Math.min(5,Math.max(0,Math.floor(6*(x-lo)/(hi-lo))))):cuts.filter(b=>x>b).length)}
+  function bucket(x){return x==null?'missing':x===0?(split?'zero':'missing'):smooth?'ramp':'b'+(classic?(hi===lo?0:Math.min(5,Math.max(0,Math.floor(6*(x-lo)/(hi-lo))))):cuts.filter(b=>x>b).length)}
   const rows=[]
   if(!smooth&&(manual||list.length))fills.forEach((c,i)=>rows.push([c,(manual&&s.labels[i])||(cuts.length?(i===0?(s.split&&cuts[0]>0&&list[0]>=0?'0 < x ≤ ':'≤ ')+num(cuts[0]):i===cuts.length?'> '+num(cuts[i-1]):num(cuts[i-1])+' < x ≤ '+num(cuts[i])):num(min))]))
   let exceptions=[]
-  if(split)exceptions.push([fillFor(0),'0','zero'])
-  if(total>nums.length||manual)exceptions.push([fillFor(null),missing(),'missing'])
+  const hasZero=nums.some(x=>x===0),hasMissing=total>nums.length
+  if(s.showMissing){
+   if(split&&hasZero)exceptions.push([fillFor(0),'0','zero'])
+   if(hasMissing||hasZero&&!split)exceptions.push([fillFor(null),missing(),'missing'])
+  }
   let names=smooth?Array.from({length:5},(_,i)=>tr('Tick ','ಅಂಕಿ ')+(i+1)):rows.map(a=>a[1])
   if(classic)names=names.map((n,i)=>max===min?num(min):i===0?'< '+num(cuts[0]):i===cuts.length?'≥ '+num(cuts[i-1]):num(cuts[i-1])+' ≤ x < '+num(cuts[i]))
+  const customHeading=s.heading?s.head.trim():''
+  // Preserve the actual breaks. Classic fills include the lower bound, other groups include the upper.
+  const simple=!smooth&&!manual&&!split&&list.length>0
+  const edges=[min,...cuts]
+  const bandLabels=simple?edges.map((x,i)=>{
+   const n=String(+x.toFixed(2))
+   return i===0?n:classic?n+(i===edges.length-1?'+':''):'>'+n
+  }):null
   function render(fg,title){
    const cats=Studio.state().cats?.enabled?Studio.state().cats:null
    const style=s.design==='auto'?(smooth?(s.round?'pill':'gradient'):manual||quant?'list':'soft'):s.design
@@ -239,7 +251,21 @@ const valueScale=(()=>{
     if(id!=='ramp'||!pat||c!=='url(#kmsRamp)'||pat.mode==='plain'&&+pat.kind)return rectangle(x,y,w,h,c,r,id)
     return '<g opacity="'+pat.alpha/100+'">'+rectangle(x,y,w,h,c,r)+(+pat.kind?rectangle(x,y,w,h,'transparent',r,'overlay'):'')+'</g>'
    }
-   if(cats?categoryHeading(cats):s.heading){out+=label(0,f,cats?categoryHeading(cats):s.head.trim()||title+(rank?tr(' · rank',' · ಶ್ರೇಣಿ'):''),w,'start',inkColor,f+1);y+=line+gap}
+   if(!cats&&bandLabels&&s.design==='auto'&&s.direction==='auto'&&s.place==='auto'&&!Finish.patterned()&&!Studio.state().labels?.[s.method]){
+    const paints=max===min?[fillFor(min)]:fills
+    const cell=w/paints.length,sz=Math.min(f,cell*1.5/Math.max(...bandLabels.map(v=>v.length),1))
+    const naW=Math.min(w*.46,Math.max(f*4.5,77)),top=line+gap
+    const px=48+(W-96-w)*s.lx/100,py=36+(H-94-top-b-line-gap)*s.ly/100
+    const showNA=exceptions.some(a=>a[2]==='missing');let html=label(0,f,customHeading,showNA?w-naW-8:w,'start',inkColor,f)
+    if(showNA)html+=rectangle(w-naW,2,f*.88,f*.88,fillFor(null),3,'missing')+label(w-naW+f+4,f,missing(),naW-f-4,'start',inkColor,f*.87)
+    html+='<defs><clipPath id="legendStrip"><rect x="0" y="'+top+'" width="'+w+'" height="'+b+'" rx="'+Math.min(b*.4,s.radius)+'"/></clipPath></defs><g clip-path="url(#legendStrip)">'
+    paints.forEach((c,i)=>{html+='<rect x="'+i*cell+'" y="'+top+'" width="'+(cell+.2)+'" height="'+b+'" fill="'+Finish.swatch(c,'b'+i)+'"/>'})
+    html+='</g>'
+    bandLabels.forEach((t,i)=>{html+=label(i*cell,top+b+gap+sz,t,cell-2,'start',inkColor,sz)})
+    if(Object.keys(custom).length)html+=label(0,-gap,tr('Custom fills excluded','ಸ್ವಂತ ಬಣ್ಣಗಳನ್ನು ಹೊರತುಪಡಿಸಿ'),w,'start',inkColor,f*.8)
+    return '<g transform="translate('+px+' '+py+')" pointer-events="none">'+(s.paper?'<rect x="-12" y="-10" width="'+(w+24)+'" height="'+(top+b+line+gap+22)+'" rx="12" fill="'+s.paperInk+'" fill-opacity="'+s.alpha/100+'"/>':'')+html+'</g>'
+   }
+   if(cats?categoryHeading(cats):customHeading){out+=label(0,f,cats?categoryHeading(cats):s.head.trim()||title+(rank?tr(' · rank',' · ಶ್ರೇಣಿ'):''),w,'start',inkColor,f+1);y+=line+gap}
    if(bar&&items.length){
     const inside=place==='inside',length=vertical?Math.max(120,items.length*(line+gap)):w
     const ramp=smooth?(min===max?[fillFor(min),fillFor(min)]:p):items.map(a=>a[0])
@@ -283,7 +309,7 @@ const valueScale=(()=>{
    const z=Math.min(1,(H-116)/Math.max(1,y)),x=48+(W-96-w*z)*s.lx/100,top=36+(H-94-y*z)*s.ly/100
    return '<g transform="translate('+x+' '+top+') scale('+z+')" pointer-events="none">'+(s.paper?'<rect x="-12" y="-10" width="'+(w+24)+'" height="'+(y+22)+'" rx="12" fill="'+s.paperInk+'" fill-opacity="'+s.alpha/100+'"/>':'')+out+'</g>'
   }
-  return {color:fillFor,render,bucket,names,mode:s.method,split,smooth}
+  window.atlasScale={customHeading,bandLabels,min,max,cuts,fills,p,rows,exceptions,fillFor,smooth,manual};return {color:fillFor,render,bucket,names,mode:s.method,split,smooth}
  }
  function useTheme(){
   const k=s.method==='ranges'?'rangePalette':'palette'

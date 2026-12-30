@@ -153,11 +153,12 @@ for(let line of [...(S.lines||[]),...(live?.pts?.length?[{pts:live.pts,color:a}]
 let pts=line.pts.map(screen);if(pts.length>1)out+='<polyline points="'+pts.join(' ')+'" stroke="'+line.color+'" stroke-width="3" fill="none" stroke-linejoin="round"/>'
 for(let [x,y] of pts)out+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+line.color+'" stroke="white" stroke-width="2"/>'
 if(line.name)out+='<g stroke="white" stroke-width="3" paint-order="stroke">'+txt(pts[0][0],pts[0][1]-10,line.name,18,line.color,700,'middle',190)+'</g>'}
+const marks='<g data-drawing="1" pointer-events="none">'+out+'</g>';out=''
 if(S.logo)out+='<image href="'+S.logo+'" x="'+(W-S.logoSize-22)+'" y="22" width="'+S.logoSize+'" height="'+S.logoSize+'"/>'
 if(S.chart){let rows=sorted(),max=Math.max(...rows.map(f=>Math.abs(values[f.c])),1),n=Math.min(rows.length,S.chart==='five'?5:3),x=S.corner.includes('l')?24:W-284,y=S.corner.startsWith('t')?110:H-106-n*39
 if(n){out+='<g transform="translate('+x+' '+y+')"><rect width="260" height="'+(n*39+44)+'" rx="14" fill="#ffffff" opacity=".95"/>'+txt(13,26,S.chart==='low'?t('Lowest','ಕನಿಷ್ಠ'):t('Highest','ಗರಿಷ್ಠ'),17,a,760,'start',228)
 if(S.chart==='low')rows.reverse();rows.slice(0,n).forEach((f,i)=>{let j=53+i*39;out+=txt(13,j,labelFor(f),16,'#223048',620,'start',136)+txt(246,j,number(values[f.c]),16,a,750,'end',90)+'<rect x="13" y="'+(j+6)+'" height="5" rx="2" width="'+(234*Math.abs(values[f.c])/max)+'" fill="'+a+'"/>'});out+='</g>'}}
-return '<g pointer-events="none">'+out+'</g>'}
+return marks+'<g data-widgets="1" pointer-events="none">'+out+'</g>'}
 function anchor(a){let p=(live?.type==='label'?live.positions:S.positions)?.[a.c];return p?screen(p):a.center}
 function design(){page(t('Numbers & charts','ಅಂಕಿಗಳು ಮತ್ತು ಚಾರ್ಟ್'))
 let fmt=pick(t('Map labels','ಮೌಲ್ಯಗಳು'),{'':t('Original','ಮೂಲ'),num:t('Decimal','ದಶಮಾಂಶ'),compact:t('K / lakh / crore','ಸಾವಿರ / ಲಕ್ಷ / ಕೋಟಿ'),cm:t('mm → cm','ಮಿಮೀ → ಸೆಂಮೀ'),arrows:t('Change arrows','ಬದಲಾವಣೆ ↑ ↓'),pct:t('Add %','ಶೇ. %')},S.format),dec=pick(t('Decimals','ದಶಮಾಂಶ ಸ್ಥಾನ'),[0,1,2,3],S.dec??1),digits=field('ಕನ್ನಡ ಅಂಕಿಗಳು',S.digits,'checkbox'),stars=field(t('Label starred only','ನಕ್ಷತ್ರದ ಹೆಸರನ್ನು ಮಾತ್ರ ತೋರಿಸಿ'),S.onlyStars,'checkbox'),sz=pick(t('Skip tiny labels','ಸಣ್ಣ ಹೆಸರು ಮರೆಮಾಡಿ'),{0:t('Off','ಬೇಡ'),15:15,25:25,40:40,60:60},S.minSize)
@@ -175,7 +176,7 @@ let inputs=[]
 for(let [k,l] of [['logo',t('Logo','ಲೋಗೊ')],['photo',t('Background','ಹಿನ್ನೆಲೆ')]]){el('b',box,l);let i=field('',null,'file');i.accept='image/png,image/jpeg,image/webp';let remove=S[k]?field(t('Remove','ತೆಗೆದುಹಾಕಿ'),false,'checkbox'):null;inputs.push({k,i,remove})}
 let gap=pick(t('Watermark spacing','ವಾಟರ್‌ಮಾರ್ಕ್ ಅಂತರ'),{'0.7':'70%',1:'100%',1.5:'150%',2:'200%'},S.gap||1)
 let size=field(t('Logo size','ಲೋಗೊ ಗಾತ್ರ'),S.logoSize||95,'range');size.max=230;size.min=30;let alpha=field(t('Photo opacity','ಚಿತ್ರದ ಅಪಾರದರ್ಶಕತೆ'),S.alpha??35,'range')
-btn(box,t('Apply','ಅನ್ವಯಿಸಿ'),async()=>{let o={gap:+gap.value,logoSize:+size.value,alpha:+alpha.value};for(let {k,i,remove} of inputs)o[k]=remove?.checked?null:await imageFile(i,k==='logo'?600:2000)||S[k];finish(()=>Object.assign(S,o))},'go')}
+btn(box,t('Apply','ಅನ್ವಯಿಸಿ'),async()=>{let o={gap:+gap.value,logoSize:+size.value,alpha:+alpha.value};for(let {k,i,remove} of inputs)o[k]=remove?.checked?null:await imageFile(i,k==='logo'?600:2000)||S[k];finish(()=>{if(o.photo&&o.photo!==S.photo)transparentMap.checked=false;Object.assign(S,o)})},'go')}
 let scripts={}
 function script(n){return scripts[n]??=new Promise((resolve,reject)=>{let s=el('script',document.head);s.onload=resolve;s.onerror=()=>{delete scripts[n];reject(Error(n))};s.src=n+'.js'})}
 const num=v=>v.toLocaleString('en-IN',{maximumFractionDigits:2})
@@ -321,17 +322,17 @@ let items=el('div',more,null,'menu')
 for(let [title,fn] of [[t('Numbers & charts','ಅಂಕಿ ಮತ್ತು ಚಾರ್ಟ್'),design],[t('Calculate','ಲೆಕ್ಕಾಚಾರ'),dataTools],[t('Draw & combine','ಚಿತ್ರಿಸಿ ಮತ್ತು ಸೇರಿಸಿ'),geometry]])btn(items,title,fn)}
 models.World=['World','Natural Earth','#def8f0','#136861','Country','Lagoon'];mapKn.World='ವಿಶ್ವ'
 models.CustomGeo=['Custom map','Local polygons','#def8f0','#136861','Area','Lagoon'];mapKn.CustomGeo='ಸ್ವಂತ ನಕ್ಷೆ'
-levels.add(new Option('World','World'));let cOpt=new Option('Custom map','CustomGeo');cOpt.hidden=true;levels.add(cOpt)
+let cOpt=new Option('Custom map','CustomGeo');cOpt.hidden=true;levels.add(cOpt)
 let tools=btn($('projectBar'),'',menu);tools.id='toolBtn';$('saveStatus').before(tools)
 let start=el('div');start.id='studioStart';$('cards').before(start)
 let quick=btn(start,'',async()=>{await openMap('District');if(key==='District'){let recent=JSON.parse(pref('lastDistrictSelection','[]'));choose(new Set(ids.size?ids:features.map(code).filter(k=>recent.includes(k))))}},'studioBtn')
-let extra=btn(start,'',()=>{page(t('More maps','ಮತ್ತಷ್ಟು ನಕ್ಷೆಗಳು'),null);btn(box,t('Open a boundary file','ಗಡಿ ಕಡತ ತೆರೆಯಿರಿ'),importGeo);btn(box,t('World · countries','ವಿಶ್ವ · ದೇಶಗಳು'),()=>{dlg.close();return openMap('World')});hint(t('India from Survey of India district boundaries. Other countries from Natural Earth.','ಭಾರತದ ಗಡಿಗಳು ಭಾರತೀಯ ಸರ್ವೇಕ್ಷಣ ಇಲಾಖೆಯಿಂದ. ಇತರ ದೇಶಗಳು ನ್ಯಾಚುರಲ್ ಅರ್ಥ್‌ನಿಂದ.'))},'studioBtn')
+let extra=btn(start,'',importGeo,'studioBtn')
 let bin=btn($('portfolio'),'',async()=>{page(t('Recently deleted','ಇತ್ತೀಚೆಗೆ ಅಳಿಸಿದ್ದು'),null);for(let i of (await db('getAll')).filter(i=>i.deleted)){let p=pair();el('span',p,i.name);btn(p,t('Restore','ಮರುಸ್ಥಾಪಿಸಿ'),async()=>{delete i.deleted;await db('put',i);dlg.close();showProjects()});btn(p,t('Erase','ಅಳಿಸಿ'),async()=>{if(confirm(t('Permanently erase this project?','ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ?'))){await db('delete',i.id);dlg.close();showProjects()}})}},'studioBtn')
 $('shelf').before(bin);bin.hidden=true
 function countBin(count){bin.hidden=!count;bin.textContent=t('Recently deleted','ಇತ್ತೀಚೆಗೆ ಅಳಿಸಿದ್ದು')+' · '+count}
 let filter=field('',null,'search',$('portfolio'));$('shelf').before(filter)
 filter.oninput=()=>{for(let row of $('shelf').children)row.hidden=!row.textContent.toLowerCase().includes(filter.value.toLowerCase())}
-function translate(){tools.textContent=t('Tools','ಸಾಧನಗಳು');quick.textContent='+ '+customLabel();extra.textContent=t('More maps','ಇನ್ನಷ್ಟು ನಕ್ಷೆಗಳು');filter.placeholder=t('Search projects or folders','ಯೋಜನೆಗಳು ಅಥವಾ ಫೋಲ್ಡರ್ ಹುಡುಕಿ');levels.querySelector('[value=World]').textContent=t('World','ವಿಶ್ವ');cOpt.textContent=customLabel()}
+function translate(){tools.textContent=t('Tools','ಸಾಧನಗಳು');quick.textContent='+ '+customLabel();extra.textContent=t('Open a boundary file','ಗಡಿ ಕಡತ ತೆರೆಯಿರಿ');filter.placeholder=t('Search projects or folders','ಯೋಜನೆಗಳು ಅಥವಾ ಫೋಲ್ಡರ್ ಹುಡುಕಿ');cOpt.textContent=customLabel()}
 window.updateToolLanguage=translate;translate();mapLanguage.addEventListener('change',translate)
 return {brandKit,categories,loading,selectionStatus,countBin,anchor,state:()=>S,restore,allow,clear,subset,project:projectMap,fill,hide,number,breaks,overlay,widgets,background,projectRow,get geo(){return geo},set geo(g){geo=g}}
 })()

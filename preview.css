@@ -1,0 +1,39 @@
+/* Editor chrome only. Keep the poster SVG and its background intact. */
+.workspace{--rail:48px;--edge:14px;--tile:#fff;--rim:#d5e1ee;--ink:#193654;--selected:#e6f1ff;--signal:#155fbb;--dots:#537fa02b;isolation:isolate;overflow:hidden}
+.night .workspace{--tile:#223248;--rim:#435570;--ink:#ecf5ff;--selected:#92eddf;--signal:#11273b;--dots:#ffffff20}
+.tinted .workspace{--tile:var(--ui-button);--rim:var(--ui-border);--ink:var(--on-button);--selected:var(--ui-accent);--signal:var(--on-accent);--dots:color-mix(in srgb,var(--ui-text) 14%,transparent)}
+.workspace:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(var(--dots) .8px,transparent 1px) 0 0/16px 16px}
+html:not(.night):not(.tinted) .workspace{background:#f1f7fc}
+.workspace #view{position:relative;margin-right:calc(var(--rail) + var(--edge));padding:10px;scrollbar-width:thin;overscroll-behavior:contain;overflow-anchor:none}
+html.tinted body .workspace #view{background:transparent!important}
+.workspace #paper{box-shadow:0 2px 10px #102e5015,0 0 0 1px #50739718}
+.workspace #view.magnified{cursor:grab}
+.workspace #view.dragging,.workspace #view.dragging *{cursor:grabbing!important;user-select:none}
+html body .workspace .tools{position:absolute;z-index:2;top:var(--edge);bottom:var(--edge);right:var(--edge);width:var(--rail);padding:0;flex-direction:column;gap:8px;pointer-events:none;background:transparent!important;border:0;box-shadow:none}
+html body .workspace .tools>div{box-sizing:border-box;width:100%;padding:0!important;margin:0;flex-direction:column;gap:0;overflow:hidden;flex:none;background:var(--tile);color:var(--ink);border:1px solid var(--rim);border-radius:12px;box-shadow:0 3px 10px #10243d16;pointer-events:auto}
+html body .workspace .tools :is(button,select){font:700 14px Inter,Arial,sans-serif;min-width:0;width:100%;height:42px;border:0;border-radius:0;padding:0;justify-content:center;background:var(--tile);color:var(--ink);touch-action:manipulation}
+.workspace .tools #pct{font:600 11px/20px Inter,Arial,sans-serif;text-align:center;width:100%;color:var(--ink)}
+.workspace .tools #fit{border-top:1px solid var(--rim)}
+.workspace .tools button svg{width:19px;height:19px}
+html body .workspace .tools .ratioTile{margin-top:auto;position:relative;height:49px;display:flex;justify-content:center;gap:2px;font:700 12px Inter,Arial,sans-serif}
+.workspace .ratioTile svg{width:17px;height:17px}
+.workspace .ratioTile .desktop{display:none}
+html body .workspace .tools #ratio{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+html body .workspace .tools .labelTile{border:0;background:transparent!important;box-shadow:none;overflow:visible;gap:7px}
+html body .workspace .tools .labelTile button{border:1px solid var(--rim);border-radius:11px;box-shadow:0 3px 10px #10243d16}
+html body .workspace .tools .labelTile button[aria-pressed=true],html body .workspace .tools button:active,html body .workspace .tools .ratioTile:focus-within,html body .workspace .tools .ratioTile:active{background:var(--selected)!important;color:var(--signal)!important;border-color:color-mix(in srgb,var(--signal) 35%,var(--selected))!important}
+.workspace .tools button:focus-visible,.workspace .ratioTile:focus-within{outline:2px solid var(--ink);outline-offset:-3px}
+@media(hover:hover){.workspace .tools button:hover,.workspace .tools .ratioTile:hover{filter:brightness(.93)}}
+@media(max-width:800px){
+ .workspace{--rail:42px;--edge:8px;min-height:350px}
+ .workspace #view{padding:8px}
+ html body .workspace .tools :is(button,select){height:39px;font-size:13px}
+ html body .workspace .tools .ratioTile{height:45px}
+}
+@media(min-width:801px) and (max-height:420px){html body .workspace .tools{top:4px;bottom:4px;gap:3px;overflow:auto;pointer-events:auto;scrollbar-width:none}html body .workspace .tools button{height:30px}}
+@layer studioPreviewState {
+html body main#editor .workspace .tools .labelTile button[aria-controls][aria-pressed=true],
+html body .workspace .tools .ratioTile:focus-within,
+html body .workspace .tools .ratioTile:active,
+html body .workspace .tools :is(#plus,#minus,#fit):active{background:var(--selected)!important;color:var(--signal)!important;border-color:color-mix(in srgb,var(--signal) 35%,var(--selected))!important}
+}

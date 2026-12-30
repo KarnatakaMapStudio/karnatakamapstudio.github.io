@@ -51,6 +51,7 @@ input(type,'digits','Decimals|ದಶಮಾಂಶ','',{'':'Default|ಮೂಲ',0:0
 input(type,'group','Thousands separators|ಸಾವಿರ ವಿಭಜನೆ','',{'':'Default|ಮೂಲ',india:'1,23,456',global:'123,456',none:'123456'})
 input(type,'unit','Unit|ಘಟಕ','',{'':'Default|ಮೂಲ',mm:'mm','%':'%','₹':'₹','°C':'°C'})
 input(type,'line','Line spacing %|ಸಾಲಿನ ಅಂತರ',100,'number',20,400)
+input(type,'valueDown','Value vertical position|ಮೌಲ್ಯದ ಲಂಬ ಸ್ಥಾನ',10,'range',-40,100)
 for(let [k,n] of [['name','Names|ಹೆಸರು'],['val','Values|ಅಂಕಿಗಳು']]){
  let b=group(type,n)
  input(b,k+'Opacity','Opacity %|ಅಪಾರದರ್ಶಕತೆ',100,'range',0,100)
@@ -173,7 +174,7 @@ function painted(c,id,region,override){
  tiles.set(key,url);return url
 }
 function begin(s,active){defs='';tiles.clear();updateLists(s,active)}
-function special(v,c){return v==null&&get('naOn')?get('na'):v===0&&get('zeroOn')?get('zero'):c}
+function special(v,c){return v===0&&get('zeroOn')?get('zero'):v==null&&get('naOn')?get('na'):c}
 function fill(a,c){let cats=D().cats,i=cats?.assigned[a.c];return painted(c,cats?.enabled?(i==null?'missing':'group'+i):scaleObj?.bucket(values[a.c]),'r'+a.c)}
 function swatch(c,i){return painted(c,i)}
 function label(k,i,v){return D().labels?.[k]?.[i]||v}
@@ -204,6 +205,8 @@ function placeLabel(a,choices,show,v,limit,edge){
  let star=marked(a),factor=star?get('markSize')/100:1,side=get('orient')==='row'&&show&&choices[0].length
  let auto=get('fit')||uniform.value==='Off',base=Math.min(limit,limit===20?12:limit===22?15:limit*.74)*factor
  let valueSize=base*numberScale.value/100,nameSize=uniform.value==='On'?valueSize:base*fontSize.value/115
+ const shared=equalLabels.checked
+ if(shared){auto=true;valueSize=nameSize=limit;base=Math.min(base,nameSize)}
  let [cx,cy]=Studio.anchor(a),best=null,score=-Infinity
  function measure(str,value){
   let k=value?'val':'name',font=face(value,star),weight=+(star&&get('markWeight')||value&&get('valueWeight')||(value?boldNums.value==='Off'?450:boldNums.value==='On'?900:800:nameWeight.value))
@@ -213,26 +216,34 @@ function placeLabel(a,choices,show,v,limit,edge){
  }
  let val=show?measure(String(v),true):null
  for(let words of side?[choices[0].length?[choices[0].join(' ')]:[]]:choices){
-  let rows=words.map(s=>measure(s,false)),gap=base*.19*get('line')/100,nw=Math.max(0,...rows.map(r=>r.w)),nh=rows.reduce((s,r)=>s+r.h,0)
+  let rows=words.map(s=>measure(s,false)),gap=base*Math.max(.025,.19*get('line')/100+(val&&words.length&&!side?get('valueDown')/100:0)),nw=Math.max(0,...rows.map(r=>r.w)),nh=rows.reduce((s,r)=>s+r.h,0)
   for(let [x,y,w,h] of a.rooms){
    let rw=w-edge-1,rh=h-edge-1;if(rw<=0||rh<=0)continue
    let vs=val?valueSize:0,ns=nameSize
-   if(auto&&val){let ratio=Math.min(1,rw/(side?nw*ns+gap+val.w*vs:Math.max(nw*ns,val.w*vs)),rh/(side?Math.max(nh*ns,val.h*vs):nh*ns+val.h*vs+gap*rows.length));vs*=ratio;ns*=ratio}
+   let roomGap=gap
+   if(shared){
+    const width=side?nw+(val?.w||0)+gap/nameSize:Math.max(nw,val?.w||0)
+    const height=side?Math.max(nh,val?.h||0):nh+(val?.h||0)+gap/nameSize*Math.max(0,rows.length-(val?0:1))
+    ns=Math.min(nameSize,rw/width,rh/height)
+    if(val)vs=ns
+    roomGap*=ns/nameSize
+   }else if(auto&&val){let ratio=Math.min(1,rw/(side?nw*ns+gap+val.w*vs:Math.max(nw*ns,val.w*vs)),rh/(side?Math.max(nh*ns,val.h*vs):nh*ns+val.h*vs+gap*rows.length));vs*=ratio;ns*=ratio}
    let vw=val?val.w*vs:0,vh=val?val.h*vs:0
    if(vw>rw+.001||vh>rh+.001)continue
-   let gaps=gap*Math.max(0,rows.length-(show?0:1))
-   if(rows.length)ns=Math.min(ns,(rw-(side?vw+gap:0))/nw,(rh-(side?0:vh+gaps))/nh)
+   let gaps=roomGap*Math.max(0,rows.length-(show?0:1))
+   if(rows.length&&!shared)ns=Math.min(ns,(rw-(side?vw+gap:0))/nw,(rh-(side?0:vh+gaps))/nh)
    if(uniform.value==='On'&&val&&ns<vs-.001)continue
-   let visible=ns>=Math.min(3,nameSize*.35)&&rows.length
+   let visible=(shared||ns>=Math.min(3,nameSize*.35))&&rows.length
    if(!visible&&!val)continue
-   let tw=visible?nw*ns:0,th=visible?nh*ns+gap*(rows.length-1):0,join=visible&&val?gap:0
+   let tw=visible?nw*ns:0,th=visible?nh*ns+roomGap*(rows.length-1):0,join=visible&&val?roomGap:0
    let bw=side?tw+join+vw:Math.max(tw,vw),bh=side?Math.max(th,vh):th+join+vh
    let ax=Math.max(0,(rw-bw)/2),ay=Math.max(0,(rh-bh)/2)
    let tx=Math.min(x+ax,Math.max(x-ax,cx)),ty=Math.min(y+ay,Math.max(y-ay,cy))
    let s=(visible?1000+ns:0)+(val?vs:0)-Math.hypot(tx-cx,ty-cy)*1.8-rows.length*.08
+   if(shared)s=ns*10000-Math.hypot(tx-cx,ty-cy)
    if(s<=score)continue
    score=s;let lines=[],pen=side?-th/2:-bh/2
-   if(visible)for(let row of rows){lines.push({...row,size:ns,ox:side?-(vw+join)/2:0,oy:pen+ns*row.h/2});pen+=ns*row.h+gap}
+   if(visible)for(let row of rows){lines.push({...row,size:ns,ox:side?-(vw+join)/2:0,oy:pen+ns*row.h/2});pen+=ns*row.h+roomGap}
    if(val)lines.push({...val,size:vs,ox:side?(tw+join)/2:0,oy:side?0:(th+join)/2})
    best={tx,ty,rows:lines,builtW:bw,builtH:bh,z:1}
   }
